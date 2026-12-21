@@ -17,6 +17,7 @@ jobs:
         env:
           YT_KEY: ${{ secrets.YT_API_KEY }}
         run: |
+          if [ -z "$YT_KEY" ]; then echo "No YT_API_KEY secret yet, skipping"; exit 0; fi
           printf '%s' "$YT_KEY" > .ytkey
           python3 fetch.py .ytkey data.json new.json
           rm .ytkey
