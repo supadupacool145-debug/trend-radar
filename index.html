@@ -1,107 +1,143 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Radar — what's blowing up on Shorts</title>
-<meta name="description" content="Daily tracker of trending and breakout YouTube Shorts by niche, with charts and recommendations for what to post next.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800;900&display=swap" rel="stylesheet">
+<title>Radar: what's blowing up on YouTube</title>
+<meta name="description" content="Daily tracker of YouTube Shorts and long-form videos that are blowing up, by niche, with charts and recommendations for what to post next.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
 <style>
-:root{--sea:#bfe3ee;--land:#fbfbf2;--brown:#a8551b;--ink:#13242e;--mag:#d6127e;--mute:#4d5f69;--line:#d9dccb;--card:#fff}
-@media (prefers-color-scheme:dark){:root{--sea:#123a47;--land:#0d1c24;--ink:#eef4f3;--mute:#9fb3ba;--line:#22343d;--card:#12262f;--brown:#e08a4c}}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--land);color:var(--ink);font:17px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-weight:900;line-height:1.05;margin:0;letter-spacing:-.01em}
-a{color:var(--mag)}.wrap{max-width:1240px;margin:0 auto;padding:0 20px}.mute{color:var(--mute)}
+:root{--bg:#0a0907;--panel:#15130e;--line:#332c1b;--gold:#d9b036;--pale:#f3dc8c;--bronze:#8f6d22;--ink:#f7f1e1;--mute:#b3a88c}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;color-scheme:dark;background:var(--bg);color:var(--ink);font:16px/1.6 Geist,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:500;line-height:1.04;margin:0;letter-spacing:-.035em}
+em{font:italic 400 1.12em/1.1 'Instrument Serif',Georgia,serif;color:var(--pale);letter-spacing:-.01em}
+a{color:var(--gold)}
+html{scroll-padding-top:90px}.wrap{max-width:1240px;margin:0 auto;padding:0 20px}.mute{color:var(--mute)}
+:focus-visible{outline:3px solid var(--pale);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
 
-<style>
-nav{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--land)}
-nav .wrap{display:flex;align-items:center;gap:22px;height:60px;overflow-x:auto}
-.logo{font-weight:900;font-size:22px;display:flex;align-items:center;gap:8px;flex:none}
-.logo i{width:22px;height:22px;border-radius:50%;border:3px solid var(--mag);box-shadow:inset 0 0 0 4px var(--ink),inset 0 0 0 8px var(--mag)}
-nav a{color:inherit;text-decoration:none;font-weight:600;font-size:15px;flex:none;opacity:.85}nav a:hover{opacity:1}
-</style>
-<nav><div class="wrap"><span class="logo"><i></i>Radar</span><a href="#trending">Trending now</a><a href="#niches">Niches</a><a href="#breakouts">Breakouts</a><a href="#recommended">What to post</a></div></nav>
+nav{position:fixed;top:14px;left:0;right:0;z-index:9;display:flex;justify-content:center;pointer-events:none}
+.pill{pointer-events:auto;position:relative;display:flex;gap:2px;align-items:center;background:#100e09ee;border:1px solid #4a3f22;border-radius:999px;padding:5px;box-shadow:0 10px 40px #000a}
+.pill>a,.pill>button{font:500 15px/1 Geist,system-ui,sans-serif;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 17px;border:0;border-radius:999px;background:none;color:var(--ink);text-decoration:none;cursor:pointer;white-space:nowrap}
+.pill>a:hover,.pill>button:hover{background:#2a2415}.pill>[aria-current]{background:var(--gold)!important;color:#000}
+.pill .logo{padding:0 11px}.logo i{width:22px;height:22px;border-radius:50%;border:3px solid var(--gold);box-shadow:inset 0 0 0 4px #000,inset 0 0 0 8px var(--gold)}
+.drop{position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);width:min(780px,calc(100vw - 24px));max-height:calc(100vh - 100px);overflow:auto;background:#100e09;border:1px solid #4a3f22;border-radius:22px;padding:20px;box-shadow:0 30px 80px #000}
+.drop .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:16px 20px}
+.drop b{display:block;color:var(--gold);font-weight:600;font-size:14px;margin-bottom:2px}.drop a{display:flex;align-items:center;min-height:40px;color:var(--ink);text-decoration:none;font-size:15px}.drop a:hover{color:var(--pale)}
+.drop .all{justify-content:center;background:var(--gold);color:#000;border-radius:999px;min-height:46px;font-weight:600;margin-bottom:16px}.drop .all:hover{color:#000}
+@media(max-width:480px){.pill>a,.pill>button{padding:0 11px;font-size:14px}.pill .logo{padding:0 7px}}
 
-<style>
-.hero{background:var(--sea);padding:44px 0 36px;position:relative;overflow:hidden}
-.hero svg.rings{position:absolute;right:-120px;top:-140px;width:620px;opacity:.35;pointer-events:none}
-.hero h1{font-size:clamp(34px,5.4vw,58px);max-width:820px;position:relative}
-.hero h1 em{font-style:normal;color:var(--mag)}
-.hero p{max-width:62ch;margin:12px 0 0;position:relative}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:26px;position:relative}
-.kpi{background:var(--land);border-radius:16px;padding:16px 18px}.kpi b{display:block;font-size:34px;font-weight:900;line-height:1}.kpi span{font-size:14px;color:var(--mute)}
-</style>
-<header class="hero"><div class="wrap">
-  <svg class="rings" viewBox="0 0 600 600" aria-hidden="true"><g fill="none" stroke="#a8551b" stroke-width="2"><circle cx="300" cy="300" r="80"/><circle cx="300" cy="300" r="150"/><circle cx="300" cy="300" r="220"/><circle cx="300" cy="300" r="290"/></g><path d="M300 300 L560 170" stroke="#d6127e" stroke-width="4"/><circle cx="470" cy="215" r="9" fill="#d6127e"/></svg>
-  <h1 id="headline">What's blowing up on Shorts <em>right now</em></h1>
-  <p id="sub" class="mute">Every morning Radar pulls YouTube's own trending chart and this week's breakout Shorts across five niches, then turns them into what to post next.</p>
-  <div class="kpis" id="kpis"></div>
-</div></header>
+.hero{position:relative;overflow:hidden;padding:clamp(120px,17vw,200px) 0 40px;background:radial-gradient(60% 90% at 88% 0,#a97d1a99,#4d380b66 45%,#0000 75%),radial-gradient(45% 70% at 35% 45%,#2b230f,#0000 80%),var(--bg)}
+.live{display:flex;align-items:center;flex-wrap:wrap;gap:2px 10px;color:var(--mute);font-size:14px;margin:0 0 14px}.live i{width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px #d9b03633}
+.hero h1{font-size:clamp(46px,9.4vw,124px);line-height:.94;letter-spacing:-.055em;max-width:11ch;overflow-wrap:break-word}
+.find{font-size:clamp(19px,2.3vw,25px);line-height:1.3;color:var(--mute);margin:24px 0 0;max-width:46ch}
+.go{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}.go a,.more{display:inline-flex;align-items:center;min-height:46px;padding:0 19px;border-radius:999px;border:1px solid #4a3f22;background:#15130ecc;color:var(--ink);text-decoration:none;font:500 15px/1 Geist,system-ui,sans-serif;cursor:pointer}.go a:first-child,.more{background:var(--gold);border-color:var(--gold);color:#000}.go a:hover{border-color:var(--gold)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:34px;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#0c0b08cc}
+.kpi{padding:18px 20px;box-shadow:1px 0 0 var(--line),0 1px 0 var(--line)}.kpi b{display:block;font-size:clamp(24px,3vw,34px);font-weight:500;line-height:1.1;letter-spacing:-.03em;color:var(--gold)}.kpi span{font-size:14px;color:var(--mute);display:block;line-height:1.4;margin-top:4px}
 
-<style>
-section{padding:44px 0}section.alt{background:var(--card)}
-.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px;margin-bottom:18px}
-.head h2{font-size:clamp(28px,3.8vw,40px)}.head p{margin:6px 0 0;max-width:60ch}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:22px}
-.panel{background:var(--land);border:1px solid var(--line);border-radius:18px;padding:18px}
-section:not(.alt) .panel{background:var(--card)}
-.panel h3{font-size:20px;margin-bottom:4px}.panel p{margin:0 0 10px;font-size:15px}
+.strip{overflow:hidden;border-block:1px solid var(--line);padding:16px 0;white-space:nowrap;font-size:26px;letter-spacing:-.02em}.strip div{display:inline-block;animation:run 60s linear infinite}.strip span:nth-child(even){font:italic 30px 'Instrument Serif',serif;color:var(--gold)}.strip span::after{content:"•";color:var(--bronze);margin:0 20px;font:16px Geist}
+@keyframes run{to{transform:translateX(-50%)}}
+
+section{padding:clamp(44px,6vw,84px) 0}section+section{border-top:1px solid var(--line)}
+.head{margin-bottom:18px}.head h2{font-size:clamp(34px,5vw,60px)}.head p{margin:6px 0 0;max-width:64ch}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:20px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px}.panel h3{font-size:20px;margin-bottom:4px}.panel p{margin:0 0 10px;font-size:15px}
 .cv{position:relative;height:340px}
-</style>
-<section class="alt" id="trending"><div class="wrap">
-  <div class="head"><div><h2>Trending now</h2><p class="mute">Shorts on YouTube's official US trending chart, ranked by views per hour. Tap a bar to watch it.</p></div></div>
-  <div class="grid2">
-    <div class="panel" id="trend-top"><h3>Fastest-growing trending Shorts</h3><p class="mute">Views per hour since posting</p><div class="cv"><canvas id="cTrend"></canvas></div></div>
-    <div class="panel" id="trend-topics"><h3>Trending topics</h3><p class="mute">Words that show up most in trending Shorts' titles and tags</p><div class="cv"><canvas id="cTopics"></canvas></div></div>
-  </div>
-</div></section>
-
-<section id="niches"><div class="wrap">
-  <div class="head"><div><h2>Niche heat</h2><p class="mute">How hard each niche's top Shorts are popping this week, and how that changes day to day.</p></div></div>
-  <div class="grid2">
-    <div class="panel" id="niche-now"><h3>This week</h3><p class="mute">Bars: median views per hour of the top Shorts. Dots: how many are doing 10x their channel's normal.</p><div class="cv"><canvas id="cNiche"></canvas></div></div>
-    <div class="panel" id="niche-time"><h3>Over time</h3><p class="mute" id="timeNote">One point per day.</p><div class="cv"><canvas id="cTime"></canvas></div></div>
-  </div>
-</div></section>
-
-<style>
-.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
-.tabs button,select{font:inherit;font-size:16px;font-weight:600;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);padding:9px 16px;min-height:44px;flex:none;cursor:pointer}
-.tabs button[aria-selected=true]{background:var(--ink);color:var(--land)}
-select{border-radius:12px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px}
+.tabs button,select{font:inherit;font-size:16px;font-weight:500;border-radius:999px;border:1px solid #4a3f22;background:var(--panel);color:var(--ink);padding:9px 16px;min-height:44px;flex:none;cursor:pointer;max-width:100%}
+.tabs button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#000}
 .ctl{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:16px 0}
-label.chk{display:flex;gap:8px;align-items:center;min-height:44px;font-weight:600}input[type=checkbox]{width:20px;height:20px;accent-color:var(--mag)}
-:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px}
-.vc{display:flex;flex-direction:column;gap:6px;background:var(--land);border:1px solid var(--line);border-radius:16px;padding:16px;text-decoration:none;color:var(--ink);transition:transform .15s}
-.vc:hover{transform:translateY(-2px)}
-.vc .x{align-self:flex-start;font-weight:900;font-size:20px;background:var(--mag);color:#fff;border-radius:10px;padding:3px 10px}
-.vc .x.mid{background:var(--brown)}.vc .x.low{background:var(--mute)}
-.vc .t{font-weight:600;overflow-wrap:anywhere}.vc .m{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:2px 12px}
-</style>
-<section class="alt" id="breakouts"><div class="wrap">
-  <div class="head"><div><h2>Breakouts this week</h2><p class="mute">Shorts from the last 7 days beating their own channel's usual views. The badge is how many times above normal.</p></div></div>
-  <div class="tabs" id="tabs" role="tablist" aria-label="Niche"></div>
-  <div class="ctl"><select id="sort" aria-label="Sort"><option value="outlier">Times above normal</option><option value="vph">Views per hour</option><option value="views">Total views</option></select><label class="chk"><input type="checkbox" id="small" checked> Small channels only (under 50K)</label></div>
-  <div class="cards" id="cards"></div>
-</div></section>
+label.chk{display:flex;gap:8px;align-items:center;min-height:44px;font-weight:600}input[type=checkbox]{width:20px;height:20px;accent-color:var(--gold)}
 
-<style>
-.recs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px;margin-bottom:22px}
-.rec{background:var(--ink);color:var(--land);border-radius:18px;padding:18px}.rec span{font-size:13px;opacity:.75}.rec b{display:block;font-size:26px;font-weight:900;line-height:1.1;margin:6px 0;color:#ffd1e8}.rec p{margin:0;font-size:15px;opacity:.9}
-.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{border:2px solid var(--ink);border-radius:999px;padding:4px 12px;font-weight:600;font-size:14px}
-</style>
-<section id="recommended"><div class="wrap">
-  <div class="head"><div><h2>What to post next</h2><p class="mute">Worked out from this week's breakouts. It updates every morning with the data.</p></div></div>
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
+.vc{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden;text-decoration:none;color:var(--ink);transition:border-color .15s}
+.vc:hover{border-color:var(--gold)}.vc .in{display:flex;flex-direction:column;gap:7px;padding:15px}
+.th{position:relative;aspect-ratio:16/9;background:#000}.th img{width:100%;height:100%;object-fit:cover;display:block}
+.th span{position:absolute;right:8px;bottom:8px;background:#000d;border-radius:6px;padding:1px 7px;font-size:13px;font-weight:600}
+.x{align-self:flex-start;font-weight:900;font-size:18px;background:var(--gold);color:#000;border-radius:8px;padding:2px 9px}
+.x.mid{background:#6d5319;color:#fff}.x.low{background:#3a342a;color:#fff}
+.t{font-weight:600;line-height:1.35;overflow-wrap:anywhere}.m{font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:2px 12px}
+.recs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-bottom:20px}
+.rec{background:var(--gold);color:#000;border-radius:16px;padding:18px}.rec span{font-size:14px;font-weight:600}.rec b{display:block;font-size:25px;font-weight:900;line-height:1.1;margin:6px 0;overflow-wrap:anywhere}.rec p{margin:0;font-size:15px}
+.more{margin-top:20px}
+.x,.rec b{font-weight:600!important}.rec{border-radius:22px!important}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:right;padding:12px 10px;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left}th{font-weight:500;color:var(--mute);vertical-align:bottom}th button{font:inherit;background:none;border:0;color:inherit;cursor:pointer;min-height:44px;padding:0}th[aria-sort] button{color:var(--gold)}td a{color:var(--ink);font-weight:500}
+@media(max-width:600px){.cmp th:nth-child(5),.cmp td:nth-child(5),.cmp th:nth-child(4),.cmp td:nth-child(4){display:none}.cmp th,.cmp td{white-space:normal;padding:11px 6px;font-size:14px}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.chips span{border:1px solid #4a3f22;border-radius:999px;padding:4px 13px;font-size:14px}
+.tag{display:inline-block;border-radius:999px;padding:4px 13px;font-size:14px;font-weight:600;margin-bottom:10px}.r0{background:var(--gold);color:#000}.r1{border:1px solid var(--gold);color:var(--gold)}.r2{background:#fff;color:#000}
+.big{font-size:clamp(20px,2.2vw,26px);line-height:1.35;letter-spacing:-.015em;margin:0}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}.fields label{font-size:14px;color:var(--mute)}.fields input,.fields select{display:block;width:100%;margin-top:5px;font:16px Geist,system-ui;min-height:46px;border-radius:12px;border:1px solid #4a3f22;background:#0a0907;color:var(--ink);padding:8px 12px}
+.prog{margin:14px 0}.prog div{display:flex;justify-content:space-between;gap:12px;font-size:15px}.prog p{height:10px;border-radius:9px;background:#2a2415;margin:6px 0 0;overflow:hidden}.prog i{display:block;height:100%;background:var(--gold);border-radius:9px}
+.tick{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}.tick input{flex:none;margin-top:2px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}.steps h3{color:var(--gold);margin-bottom:10px}.steps ul{margin:0;padding-left:18px}.steps li{margin:7px 0}
+footer{background:#000;border-top:1px solid var(--line);padding:26px 0;font-size:14px;color:var(--mute)}footer p{margin:4px 0;max-width:100ch}
+</style></head><body>
+<nav aria-label="Main"><div class="pill"><a class="logo" href="#shorts" aria-label="Radar home"><i></i></a><a href="#shorts" id="m-shorts">Shorts</a><a href="#videos" id="m-videos">Videos</a><button id="m-niches" aria-expanded="false" aria-controls="drop">Niches <span aria-hidden="true">▾</span></button><a href="#grow" id="m-grow">Get paid</a><div class="drop" id="drop" hidden></div></div></nav>
+
+<main id="v-shorts">
+<header class="hero"><div class="wrap"><p class="live"><i></i><span class="clock"></span><span class="upd"></span></p><h1>Shorts radar</h1><p class="find" id="headline">Loading this morning's Shorts…</p><div class="go"><a href="#breakouts">See the breakouts ↗</a><a href="#trending">Trending now</a><a href="#shorts-heat">Niche heat</a><a href="#recommended">What to post</a></div><div class="kpis" id="kpis"></div></div></header>
+<div class="strip" aria-hidden="true"><div id="strip"></div></div>
+<section id="trending"><div class="wrap"><div class="head"><h2>Trending now</h2><p class="mute">Shorts on YouTube's official US trending chart, ranked by views per hour. Tap a bar to watch it.</p></div>
+  <div class="grid2"><div class="panel"><h3>Fastest-growing trending Shorts</h3><p class="mute">Views per hour since posting</p><div class="cv"><canvas id="cTrend"></canvas></div></div>
+  <div class="panel"><h3>Trending topics</h3><p class="mute">Words that show up most in trending Shorts' titles and tags</p><div class="cv"><canvas id="cTopics"></canvas></div></div></div></div></section>
+<section id="shorts-heat"><div class="wrap"><div class="head"><h2>Niche heat</h2><p class="mute">How hard each niche's top Shorts are popping this week, and how that changes day to day.</p></div>
+  <div class="grid2"><div class="panel"><h3>This week</h3><p class="mute">Bars: median views per hour of the top Shorts. Dots: how many are doing 10x their channel's normal.</p><div class="cv"><canvas id="cNiche"></canvas></div></div>
+  <div class="panel"><h3>Over time</h3><p class="mute">Median views per hour per niche, one point per day.</p><div class="cv"><canvas id="cTime"></canvas></div></div></div></div></section>
+<section id="breakouts"><div class="wrap"><div class="head"><h2>Breakouts this week</h2><p class="mute">Shorts from the last 7 days beating their own channel's usual views. The badge is how many times above normal.</p></div>
+  <div class="tabs" id="tabs" aria-label="Niche"></div>
+  <div class="ctl"><select id="sort" aria-label="Sort Shorts"><option value="outlier">Times above normal</option><option value="vph">Views per hour</option><option value="views">Total views</option></select><select id="age" aria-label="Posted within"><option value="168">Last 7 days</option><option value="72">Last 3 days</option><option value="24">Last 24 hours</option></select><label class="chk"><input type="checkbox" id="small" checked> Small channels only (under 50K)</label><label class="chk"><input type="checkbox" id="eng" checked> Hide other languages and kids' cartoons</label></div>
+  <div class="cards" id="cards"></div></div></section>
+<section id="recommended"><div class="wrap"><div class="head"><h2>What to post next</h2><p class="mute">Worked out from this week's breakouts. It updates every morning with the data.</p></div>
   <div class="recs" id="recs"></div>
-  <div class="grid2">
-    <div class="panel" id="len-panel"><h3>Breakout length sweet spot</h3><p class="mute">How many breakouts (5x+ normal) fall in each length range</p><div class="cv"><canvas id="cLen"></canvas></div></div>
-    <div class="panel" id="hour-panel"><h3>When breakouts were posted</h3><p class="mute">Breakouts by posting hour, Calgary time</p><div class="cv"><canvas id="cHour"></canvas></div></div>
-  </div>
-</div></section>
+  <div class="grid2"><div class="panel"><h3>Breakout length sweet spot</h3><p class="mute">How many breakouts (5x+ normal) fall in each length range</p><div class="cv"><canvas id="cLen"></canvas></div></div>
+  <div class="panel"><h3>When breakouts were posted</h3><p class="mute">Breakouts by posting hour, Calgary time</p><div class="cv"><canvas id="cHour"></canvas></div></div></div></div></section>
+</main>
 
-<style>footer{background:var(--ink);color:var(--land);padding:26px 0;font-size:14px}footer p{margin:4px 0;opacity:.8}</style>
-<footer><div class="wrap"><p id="upd">Loading…</p><p>Data from the YouTube Data API. Breakouts are US English Shorts up to 3 minutes, posted in the last 7 days. A channel's normal = median views of its last 15 uploads.</p></div></footer>
+<main id="v-videos" hidden>
+<header class="hero"><div class="wrap"><p class="live"><i></i><span class="clock"></span><span class="upd"></span></p><h1>Video radar</h1><p class="find" id="vheadline">Loading long-form videos…</p><div class="go"><a href="#blown-up">Just blew up ↗</a><a href="#video-breakouts">Breakouts by niche</a><a href="#video-niches">Niche heat</a><a href="#video-ideas">What to make</a></div><div class="kpis" id="vkpis"></div></div></header>
+<section id="blown-up"><div class="wrap"><div class="head"><h2>Just blew up</h2><p class="mute">Posted in the last few days, on any topic, and already at 3x or more of what the channel usually gets.</p></div>
+  <div class="tabs" id="win" aria-label="Posted within"><button data-h="24">Last 24 hours</button><button data-h="48">Last 2 days</button><button data-h="72">Last 3 days</button></div>
+  <div class="ctl"><select id="bsort" aria-label="Sort recent videos"><option value="vph">Views per hour</option><option value="outlier">Times above normal</option><option value="views">Total views</option></select><select id="bcat" aria-label="Topic"></select><label class="chk"><input type="checkbox" id="bnews" checked> Hide news and sports</label><label class="chk"><input type="checkbox" id="bsmall"> Small channels only (under 100K)</label></div>
+  <div class="cards" id="bcards"></div><button class="more" id="bmore">Show more</button></div></section>
+<section id="video-niches"><div class="wrap"><div class="head"><h2>Niche heat</h2><p class="mute">Which long-form niches are moving fastest this week.</p></div>
+  <div class="grid2"><div class="panel"><h3>This week</h3><p class="mute">Bars: median views per hour of the top videos. Dots: how many are doing 3x their channel's normal.</p><div class="cv"><canvas id="vNiche"></canvas></div></div>
+  <div class="panel"><h3>Over time</h3><p class="mute" id="vtime"></p><div class="cv"><canvas id="vTime"></canvas></div></div></div></div></section>
+<section id="video-breakouts"><div class="wrap"><div class="head"><h2>Breakouts this week</h2><p class="mute">Videos from the last 7 days in each niche, compared with their channel's usual long-form views.</p></div>
+  <div class="tabs" id="vtabs" aria-label="Video niche"></div>
+  <div class="ctl"><select id="vsort" aria-label="Sort videos"><option value="outlier">Times above normal</option><option value="vph">Views per hour</option><option value="views">Total views</option></select><label class="chk"><input type="checkbox" id="vsmall"> Small channels only (under 100K)</label></div>
+  <div class="cards" id="vcards"></div></div></section>
+<section id="video-ideas"><div class="wrap"><div class="head"><h2>What to make next</h2><p class="mute">Patterns in this week's long-form breakouts (3x+ normal).</p></div>
+  <div class="recs" id="vrecs"></div>
+  <div class="grid2"><div class="panel"><h3>Breakout length sweet spot</h3><p class="mute">How many breakouts fall in each length range</p><div class="cv"><canvas id="vLen"></canvas></div></div>
+  <div class="panel"><h3>When breakouts were posted</h3><p class="mute">Breakouts by posting hour, Calgary time</p><div class="cv"><canvas id="vHour"></canvas></div></div></div></div></section>
+</main>
+
+<main id="v-niches" hidden>
+<header class="hero"><div class="wrap"><p class="live"><i></i><span class="clock"></span><span class="upd"></span></p><h1>Every niche</h1><p class="find" id="nfind">Loading…</p><div class="go"><a href="#compare">Compare them all ↗</a><a href="#grow">What YouTube pays for</a></div></div></header>
+<section id="compare"><div class="wrap"><div class="head"><h2>Where small channels win</h2><p class="mute">Tap a niche to open it, or a column to sort. "Small wins" counts this week's top videos and Shorts from channels under 100K subs doing 3x or more of their normal.</p></div>
+  <div class="panel"><table class="cmp"><thead id="chead"></thead><tbody id="cbody"></tbody></table></div><p class="mute" id="cnote"></p></div></section>
+</main>
+
+<main id="v-niche" hidden>
+<header class="hero"><div class="wrap"><p class="live"><i></i><span class="clock"></span><span id="nupd"></span></p><h1 id="nname"></h1><p class="find" id="nline"></p><div class="go"><a href="#niches">All niches</a><a href="#grow">Get paid</a></div><div class="kpis" id="nkpis"></div></div></header>
+<section><div class="wrap grid2"><div class="panel"><span class="tag" id="nrisk"></span><p class="big" id="ntake"></p><p class="mute" style="margin-top:14px">Our read of YouTube's monetization policy, not a ruling from YouTube.</p></div><div class="panel"><h3>What to make</h3><p class="big" id="nidea"></p><h3 style="margin-top:22px">Words in this week's titles</h3><div class="chips" id="nwords"></div></div></div></section>
+<section><div class="wrap"><div class="head"><h2>Top this week</h2><p class="mute">Compared with each channel's own usual views: Shorts against Shorts, videos against videos.</p></div>
+  <div class="tabs" id="nkind" aria-label="Format"><button data-k="long">Videos</button><button data-k="short">Shorts</button></div>
+  <div class="ctl"><select id="nsort" aria-label="Sort niche"><option value="outlier">Times above normal</option><option value="vph">Views per hour</option><option value="views">Total views</option></select><label class="chk"><input type="checkbox" id="nsmall"> Small channels only (under 100K)</label></div>
+  <div class="cards" id="ncards"></div></div></section>
+</main>
+
+<main id="v-grow" hidden>
+<header class="hero"><div class="wrap"><p class="live"><i></i><span class="clock"></span></p><h1>Get paid</h1><p class="find" id="gfind"></p><div class="go"><a href="#progress">Track my progress ↗</a><a href="#idea-check">Will my idea get monetized?</a><a href="#playbook">Playbook</a></div>
+<div class="kpis"><div class="kpi"><b>1,000</b><span>subscribers for ad money. That part isn't changing.</span></div><div class="kpi"><b>4,000 → 8,000</b><span>watch hours in 365 days, for new applicants from Feb 1, 2027</span></div><div class="kpi"><b>10M → 20M</b><span>or Shorts views in 90 days, for new applicants from Feb 1, 2027</span></div><div class="kpi"><b>500</b><span>subscribers for fan funding, with 3 uploads in 90 days and 3,000 hours or 3M Shorts views</span></div></div></div></header>
+<section id="progress"><div class="wrap"><div class="head"><h2>How far away you are</h2><p class="mute">Type in your numbers from YouTube Studio. They stay in this browser.</p></div>
+  <div class="grid2"><div class="panel"><h3>Ad money</h3><div class="fields"><label>Subscribers<input id="g-subs" type="number" min="0" inputmode="numeric" value="0"></label><label>Watch hours, last 365 days<input id="g-hours" type="number" min="0" inputmode="numeric" value="0"></label><label>Shorts views, last 90 days<input id="g-shorts" type="number" min="0" inputmode="numeric" value="0"></label><label>Minutes watched per video view<input id="g-min" type="number" min="0.5" step="0.5" inputmode="decimal" value="4"></label></div><div id="g-prog"></div><p class="mute" id="g-need"></p></div>
+  <div class="panel"><h3>What it could earn</h3><div class="fields"><label>Views a month<input id="g-views" type="number" min="0" inputmode="numeric" value="100000"></label><label>Topic<select id="g-topic"></select></label></div><p class="big" id="g-earn"></p><p class="mute" id="g-earn2" style="margin-top:12px"></p></div></div></div></section>
+<section id="idea-check"><div class="wrap"><div class="head"><h2>Will your idea get monetized?</h2><p class="mute">Views alone don't get you paid. YouTube reviews the channel, and these are the things it turns down.</p></div>
+  <div class="grid2"><div class="panel" id="qs"></div><div class="panel"><span class="tag" id="qtag"></span><p class="big" id="qout"></p><div id="qwhy"></div><p class="mute" style="margin-top:16px"><a href="https://support.google.com/youtube/answer/1311392" target="_blank" rel="noopener">Read YouTube's full policy</a></p></div></div></div></section>
+<section id="playbook"><div class="wrap"><div class="head"><h2>The playbook</h2><p class="mute">General advice to go with the live data. It improves your odds; nobody can promise a video blows up.</p></div><div class="steps" id="steps"></div></div></section>
+<section id="before-upload"><div class="wrap"><div class="head"><h2>Before you upload</h2><p class="mute">Ticks are saved in this browser until you clear them.</p></div><div class="panel"><div id="ticks"></div><button class="more" id="tclear">Clear for the next video</button></div></div></section>
+</main>
+
+<footer><div class="wrap"><p id="upd">Loading…</p><p>Data from the YouTube Data API, US English searches. Shorts are up to 3 minutes; a Short's normal is the median of its channel's last 15 uploads. Videos are over 3 minutes with at least 10K views, music left out; a video's normal is the median of the long-form uploads among its channel's last 25. Pay figures: AIR Media-Tech's 2026 study of 300 channels, plus vidIQ's published range for finance. Entry rules: YouTube Help and YouTube's August 2026 announcement.</p></div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script>
@@ -110,23 +146,70 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt=n=>n>=1e6?(n/1e6).toFixed(n>=1e7?0:1)+"M":n>=1e3?(n/1e3).toFixed(n>=1e4?0:1)+"K":String(Math.round(n));
 const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
-const PAL=["#d6127e","#a8551b","#1e8aa8","#5b9a3c","#7a4fb8"];
+const PAL=["#d9b036","#ffffff","#9a6b2f","#f3dc8c","#8c867a","#c9742b"],DASH=[[],[7,4],[],[2,4],[7,4],[10,3,2,3]],PTS=["circle","rect","triangle","rectRot","crossRot","star"];
+const calH=iso=>(new Date(iso).getUTCHours()+18)%24; // Calgary is UTC-6 all year
+const h12=h=>((h+11)%12+1)+(h<12?" AM":" PM");
 const yt=id=>"https://www.youtube.com/shorts/"+encodeURIComponent(id);
 const median=a=>{if(!a.length)return 0;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
-let D,cur,charts={};
+// pay = typical long-form $ per 1,000 views after YouTube's cut: [middle channel, low, high, note]
+const PAY={edu:["Education & science",10.22,2.31,19.5],fin:["Finance & business",2.01,.73,5.17,"That study had only 3 finance channels. vidIQ puts finance at $4 to $12."],tech:["Tech",2.33,.7,3.71],mus:["Music",2.28,1.35,4.16],ent:["Entertainment & stories",2.43,.88,5.02],game:["Gaming",2.05,.7,3.62],fit:["Health & sport",1.23,.72,1.53],food:["Food",2.25,1.5,3.11,"Small sample, fewer than 10 channels."],diy:["Crafts & DIY",2.39,1,3.9],car:["Cars & transport",5.69,3.17,9.81,"Small sample, fewer than 10 channels."],life:["Lifestyle",2.98,1.77,5.24],kids:["Kids",.33,.16,.88]};
+// name:[group, pay, risk 0 low / 1 needs your own input / 2 often refused, why, idea]
+const G={
+"Personal finance":["Money","fin",0,"Safe if you explain things yourself. An AI character posing as a finance expert is not allowed to monetize.","One money question per video, worked through with real numbers on screen."],
+"Investing & stocks":["Money","fin",0,"Safe with your own analysis. Reading out news articles counts as reused content.","Explain one company or one crash as a story, with your own charts."],
+"Business stories":["Money","fin",0,"Safe when the script and storyline are yours. Slideshows of stock photos with thin narration get refused.","How a company won or collapsed, 10 to 20 minutes, strong first line."],
+"Side hustles":["Money","fin",1,"Get-rich promises and copied lists are a problem. Real tests that you ran are fine.","Try one method for 30 days and show the real results, even if it fails."],
+"AI tools & news":["Tech & AI","tech",0,"Safe when you show the tool working and give your own opinion.","Test one tool on a real job and show where it breaks."],
+"AI-made videos":["Tech & AI","ent",2,"Using AI is allowed. AI clips stitched together without a story, or made from a template, are refused.","Write your own characters and an actual plot, then use AI only to draw it."],
+"Tech & gadgets":["Tech & AI","tech",0,"Safe with your own footage or a real opinion over the clips.","Cheap versus expensive, or one product after months of use."],
+"Study & jazz music":["Music & sound","mus",1,"Mixes of other artists' songs are refused even with permission. Many near-identical AI mixes can read as mass-produced.","Music you made or own, with a distinct place and mood for each video."],
+"Lofi":["Music & sound","mus",1,"Same rule as jazz: own the tracks, and make each upload clearly different.","A themed series, where each mix has its own scene and track list."],
+"Rain & sleep sounds":["Music & sound","mus",2,"Looped sound over a still picture is easy to copy, so it often looks mass-produced to reviewers.","Record real places yourself and film them. That is hard to copy."],
+"Reddit stories":["Stories","ent",2,"Reading other people's posts aloud is on YouTube's list of refused content, and gameplay underneath doesn't fix it.","Use the post as a starting point, then rewrite it with your own commentary."],
+"Scary stories":["Stories","ent",1,"Fine with stories you wrote and your own visuals. Reading out others' stories isn't.","Original horror told in first person, with simple drawn scenes."],
+"Animated explainers":["Stories","edu",0,"Your own script and drawings make this one of the safer faceless formats.","Stick-figure stories about a strange real event."],
+"Movie recaps":["Stories","ent",2,"Retelling a film over its own clips gets copyright claims and reused-content refusals.","Critique or theory with short clips, where your argument is the point."],
+"Podcast clips":["Stories","ent",2,"Uploading clips is reused content, even with permission. You need real commentary on top.","Break down one claim from a podcast and check if it's true."],
+"Science":["Learning","edu",0,"Safe with your own explanation.","One question people argue about, answered with a demo or animation."],
+"Space":["Learning","edu",1,"The topic is fine, but channels full of templated AI narration are common and get refused.","One discovery per video, with your own script and labelled visuals."],
+"Psychology":["Learning","edu",1,"List-style AI narration looks mass-produced. AI characters posing as health experts can't monetize.","Tell the story of one famous experiment and what it got wrong."],
+"Self-improvement":["Learning","life",1,"Stock clips with a motivational speech over them get refused.","Document your own challenge with daily proof."],
+"Geography":["Learning","edu",0,"Safe with your own maps and script.","Why one border, city or road is so strange, told with animated maps."],
+"Gaming":["Lifestyle","game",0,"Your own gameplay with commentary is fine. Silent gameplay is weak.","A challenge with a clear goal stated in the first five seconds."],
+"Sports":["Lifestyle","fit",1,"Leagues claim highlight footage quickly. Stories and analysis are safer.","The story behind one player or match, using graphics and stills you may use."],
+"Fitness":["Lifestyle","fit",0,"Safe with your own footage.","A 30-day test with measurements at the start and end."],
+"Cooking":["Lifestyle","food",0,"Safe with your own footage.","One dish, three budgets."],
+"Cars":["Lifestyle","car",1,"Clips from other channels are reused content. Your own footage or research is fine.","The story of one engine or car that failed, explained simply."],
+"DIY & crafts":["Lifestyle","diy",0,"Safe with your own builds. Reposted build clips are refused.","One build from start to finish, with the result shown first."]};
+const NAMES=Object.keys(G),slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,"-"),RISK=["Good for monetizing","Needs your own input","Often refused"];
+const money=n=>"$"+(n>=100?Math.round(n).toLocaleString():n.toFixed(2));
+const clean=t=>{const l=[...t].filter(c=>/\p{L}/u.test(c));return(!l.length||l.filter(c=>c.codePointAt(0)<592).length/l.length>.7)&&!/roblox|for kids|rhymes|cartoon|animal sounds?/i.test(t)};
 
-fetch("data.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{D=d;go()}).catch(()=>$("headline").textContent="Couldn't load today's data.");
+let D,cur,vcur,win=72,shown=12,charts={},done={};
 
-function base(){Chart.defaults.font.family="Overpass, system-ui, sans-serif";Chart.defaults.color=css("--mute");Chart.defaults.borderColor=css("--line");Chart.defaults.plugins.legend.display=false;Chart.defaults.maintainAspectRatio=false}
+fetch("data.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{D=d;base();const u="Updated "+new Date(D.updated).toLocaleString([], {dateStyle:"medium",timeStyle:"short"});$("upd").textContent=u;document.querySelectorAll(".upd").forEach(e=>e.textContent=u);const w=(D.trending?.words||[]).map(x=>`<span>${esc(x[0])}</span>`).join("");$("strip").innerHTML=w+w;route()}).catch(e=>{console.error(e);$("headline").textContent=$("vheadline").textContent="Couldn't load today's data."});
+addEventListener("hashchange",route);
+function route(){
+  let h="";try{h=decodeURIComponent(location.hash.slice(1))}catch(e){}
+  const el=h&&document.getElementById(h),n=NAMES.find(x=>"niche-"+slug(x)===h);
+  const v=n?"niche":["shorts","videos","niches","grow"].includes(h)?h:el?.closest("main")?.id.slice(2)||"shorts";
+  document.querySelectorAll("main").forEach(m=>m.hidden=m.id!=="v-"+v);
+  for(const k of ["shorts","videos","niches","grow"])k===v||(k==="niches"&&v==="niche")?$("m-"+k).setAttribute("aria-current","page"):$("m-"+k).removeAttribute("aria-current");
+  menu(false);
+  if(v==="grow")grow();
+  if(v==="niches"||v==="niche")loadN().then(()=>v==="niche"?nicheR(n):compareR());
+  if(D&&!done[v]){if(v==="shorts"){done[v]=1;go()}if(v==="videos"){done[v]=1;goV()}}
+  if(el&&el.tagName==="SECTION")el.scrollIntoView();else scrollTo(0,0);
+}
+
+function base(){Chart.defaults.font.family="Geist, system-ui, sans-serif";Chart.defaults.color=css("--mute");Chart.defaults.borderColor=css("--line");Chart.defaults.plugins.legend.display=false;Chart.defaults.maintainAspectRatio=false}
 function mk(id,cfg){charts[id]?.destroy();charts[id]=new Chart($(id),cfg)}
 
 function go(){
-  base();
   const names=Object.keys(D.niches),N=D.niches;
   const hot=[...names].sort((a,b)=>N[b].count10x-N[a].count10x)[0];
   const tv=D.trending?.videos||[];
-  $("headline").innerHTML=`<em>${esc(hot)}</em> has the most breakouts this week`;
-  $("upd").textContent="Updated "+new Date(D.updated).toLocaleString([], {dateStyle:"medium",timeStyle:"short"});
+  $("headline").textContent=hot+" has the most breakout Shorts this week.";
   const allB=names.flatMap(n=>N[n].videos.filter(v=>(v.outlier||0)>=5));
   $("kpis").innerHTML=[
     [fmt(allB.length),"breakout Shorts found this week (5x+ normal)"],
@@ -137,29 +220,28 @@ function go(){
 
   // trending now
   const top=tv.slice(0,10);
-  mk("cTrend",{type:"bar",data:{labels:top.map(v=>v.title.length>34?v.title.slice(0,32)+"…":v.title),datasets:[{data:top.map(v=>v.vph),backgroundColor:"#d6127e",borderRadius:6}]},
+  mk("cTrend",{type:"bar",data:{labels:top.map(v=>v.title.length>34?v.title.slice(0,32)+"…":v.title),datasets:[{data:top.map(v=>v.vph),backgroundColor:"#d9b036",borderRadius:6}]},
     options:{indexAxis:"y",onClick:(e,el)=>{if(el[0])window.open(yt(top[el[0].index].id),"_blank","noopener")},
       scales:{x:{ticks:{callback:v=>fmt(v)}},y:{ticks:{autoSkip:false,font:{size:11}}}},
       plugins:{tooltip:{callbacks:{title:i=>top[i[0].dataIndex].title,label:i=>`${fmt(top[i.dataIndex].vph)}/hr · ${fmt(top[i.dataIndex].views)} views · ${top[i.dataIndex].cat}`}}}}});
   const tw=(D.trending?.words||[]).slice(0,12);
-  mk("cTopics",{type:"bar",data:{labels:tw.map(w=>w[0]),datasets:[{data:tw.map(w=>w[1]),backgroundColor:"#1e8aa8",borderRadius:6}]},
+  mk("cTopics",{type:"bar",data:{labels:tw.map(w=>w[0]),datasets:[{data:tw.map(w=>w[1]),backgroundColor:"#9a6b2f",borderRadius:6}]},
     options:{indexAxis:"y",scales:{x:{ticks:{precision:0}},y:{ticks:{autoSkip:false}}},plugins:{tooltip:{callbacks:{label:i=>i.raw+" trending Shorts"}}}}});
 
   // niche heat
   mk("cNiche",{data:{labels:names,datasets:[
-    {type:"bar",label:"Views per hour",data:names.map(n=>N[n].medianVph),backgroundColor:names.map((n,i)=>PAL[i%5]),borderRadius:8,yAxisID:"y"},
-    {type:"line",label:"10x breakouts",data:names.map(n=>N[n].count10x),showLine:false,pointRadius:8,pointBackgroundColor:css("--ink"),yAxisID:"y2"}]},
+    {type:"bar",label:"Views per hour",data:names.map(n=>N[n].medianVph),backgroundColor:"#d9b036",borderRadius:8,yAxisID:"y"},
+    {type:"line",label:"10x breakouts",data:names.map(n=>N[n].count10x),showLine:false,pointRadius:8,pointBackgroundColor:"#fff",backgroundColor:"#fff",yAxisID:"y2"}]},
     options:{plugins:{legend:{display:true,position:"bottom"}},scales:{y:{ticks:{callback:v=>fmt(v)},title:{display:true,text:"views / hour"}},y2:{position:"right",grid:{display:false},ticks:{precision:0},title:{display:true,text:"10x breakouts"}}}}});
   const H=D.history||[];
-  mk("cTime",{type:"line",data:{labels:H.map(h=>h.date.slice(5)),datasets:names.map((n,i)=>({label:n,data:H.map(h=>h.niches[n]?.medianVph??null),borderColor:PAL[i%5],backgroundColor:PAL[i%5],pointRadius:H.length<3?7:3,tension:.3}))},
+  mk("cTime",{type:"line",data:{labels:H.map(h=>h.date.slice(5)),datasets:names.map((n,i)=>({label:n,data:H.map(h=>h.niches[n]?.medianVph??null),borderColor:PAL[i%6],backgroundColor:PAL[i%6],borderDash:DASH[i%6],pointStyle:PTS[i%6],pointRadius:H.length<3?7:4,tension:.3}))},
     options:{plugins:{legend:{display:true,position:"bottom"}},scales:{y:{ticks:{callback:v=>fmt(v)}}}}});
-  $("timeNote").textContent="Median views per hour per niche, one point per day."+(H.length<3?" More days fill in each morning.":"");
 
   // tabs
   cur=names.includes(localGet())?localGet():hot;
-  $("tabs").innerHTML=names.map((n,i)=>`<button role="tab" id="tab-${i}" data-n="${esc(n)}">${esc(n)}</button>`).join("");
+  $("tabs").innerHTML=names.map((n,i)=>`<button id="tab-${i}" data-n="${esc(n)}">${esc(n)}</button>`).join("");
   $("tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{cur=b.dataset.n;localSet(cur);cardsR()});
-  $("sort").onchange=cardsR;$("small").onchange=cardsR;cardsR();
+  $("sort").onchange=cardsR;$("small").onchange=$("age").onchange=$("eng").onchange=cardsR;cardsR();
 
   // recommendations
   const fmtWords=["ranking","rank","top","pov","part","try","tier"];
@@ -168,8 +250,8 @@ function go(){
   const buckets=[[0,10,"0–10s"],[10,20,"10–20s"],[20,30,"20–30s"],[30,45,"30–45s"],[45,60,"45–60s"],[60,181,"60s+"]];
   const lenC=buckets.map(([a,b])=>allB.filter(v=>v.secs>=a&&v.secs<b).length);
   const bestLen=buckets[lenC.indexOf(Math.max(...lenC))][2];
-  const hrs=Array(24).fill(0);allB.forEach(v=>{const h=(new Date(v.published).getUTCHours()-7+24)%24;hrs[h]++});
-  const bestH=hrs.indexOf(Math.max(...hrs)),h12=h=>((h+11)%12+1)+(h<12?" AM":" PM");
+  const hrs=Array(24).fill(0);allB.forEach(v=>{hrs[calH(v.published)]++});
+  const bestH=hrs.indexOf(Math.max(...hrs));
   const ratio=n=>N[n].count10x/Math.max(1,N[n].videos.length);
   const easiest=[...names].sort((a,b)=>ratio(b)-ratio(a))[0];
   const topW=(N[easiest].words||[]).filter(w=>!w[0].startsWith("#")).slice(0,3).map(w=>w[0]);
@@ -179,17 +261,149 @@ function go(){
     ["Post around",h12(bestH)+" Calgary",`${hrs[bestH]} breakouts went up in that hour. Treat it as a lean, not a rule.`],
     ["Title format",fmtCount[0]?`"${esc(fmtCount[0][0])}"`:"Plain hook",fmtCount[0]?`Shows up in ${fmtCount[0][1]} breakout titles this week${topW.length?", next to words like "+topW.map(esc).join(", "):""}.`:"No repeat format stood out this week."]
   ].map(([s,b,p])=>`<div class="rec"><span>${s}</span><b>${b}</b><p>${p}</p></div>`).join("");
-  mk("cLen",{type:"bar",data:{labels:buckets.map(b=>b[2]),datasets:[{data:lenC,backgroundColor:lenC.map(c=>c===Math.max(...lenC)?"#d6127e":"#a8551b"),borderRadius:8}]},options:{scales:{y:{ticks:{precision:0}}},plugins:{tooltip:{callbacks:{label:i=>i.raw+" breakouts"}}}}});
-  mk("cHour",{type:"bar",data:{labels:hrs.map((_,h)=>h%3?"":h12(h)),datasets:[{data:hrs,backgroundColor:hrs.map((c,h)=>h===bestH?"#d6127e":"#1e8aa8"),borderRadius:4}]},options:{scales:{y:{ticks:{precision:0}},x:{ticks:{autoSkip:false}}},plugins:{tooltip:{callbacks:{title:i=>h12(i[0].dataIndex),label:i=>i.raw+" breakouts"}}}}});
+  mk("cLen",{type:"bar",data:{labels:buckets.map(b=>b[2]),datasets:[{data:lenC,backgroundColor:lenC.map(c=>c===Math.max(...lenC)?"#d9b036":"#8f6d22"),borderRadius:8}]},options:{scales:{y:{ticks:{precision:0}}},plugins:{tooltip:{callbacks:{label:i=>i.raw+" breakouts"}}}}});
+  mk("cHour",{type:"bar",data:{labels:hrs.map((_,h)=>h%3?"":h12(h)),datasets:[{data:hrs,backgroundColor:hrs.map((c,h)=>h===bestH?"#d9b036":"#9a6b2f"),borderRadius:4}]},options:{scales:{y:{ticks:{precision:0}},x:{ticks:{autoSkip:false}}},plugins:{tooltip:{callbacks:{title:i=>h12(i[0].dataIndex),label:i=>i.raw+" breakouts"}}}}});
 }
 function localGet(){try{return localStorage.getItem("radar-niche")}catch(e){return null}}
 function localSet(v){try{localStorage.setItem("radar-niche",v)}catch(e){}}
 function cardsR(){
-  $("tabs").querySelectorAll("button").forEach(b=>b.setAttribute("aria-selected",b.dataset.n===cur));
+  $("tabs").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.n===cur));
   const k=$("sort").value,small=$("small").checked;
-  const v=D.niches[cur].videos.filter(r=>r.outlier!=null&&(!small||r.subs<50000)).sort((a,b)=>(b[k]||0)-(a[k]||0)).slice(0,24);
-  $("cards").innerHTML=v.map(r=>`<a class="vc" href="${yt(r.id)}" target="_blank" rel="noopener"><span class="x ${r.outlier>=30?"":r.outlier>=10?"mid":"low"}">${r.outlier>=1000?"1000+":r.outlier>=100?Math.round(r.outlier):r.outlier}x</span><span class="t">${esc(r.title)}</span><span class="m"><span>${esc(r.channel)} · ${fmt(r.subs)} subs</span><span>${fmt(r.views)} views</span><span>${fmt(r.vph)}/hr</span><span>${r.secs}s</span></span></a>`).join("")||`<p class="mute">Nothing matches. Try turning off "small channels only".</p>`;
+  const v=D.niches[cur].videos.filter(r=>r.outlier!=null&&(!small||r.subs<50000)&&(Date.parse(D.updated)-Date.parse(r.published))/36e5<=+$("age").value&&(!$("eng").checked||clean(r.title))).sort((a,b)=>(b[k]||0)-(a[k]||0)).slice(0,24);
+  $("cards").innerHTML=v.map(r=>`<a class="vc" href="${yt(r.id)}" target="_blank" rel="noopener"><span class="th"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${encodeURIComponent(r.id)}/mqdefault.jpg"><span>${r.secs}s</span></span><span class="in"><span class="x ${r.outlier>=30?"":r.outlier>=10?"mid":"low"}">${r.outlier>=1000?"1000+":r.outlier>=100?Math.round(r.outlier):r.outlier}x</span><span class="t">${esc(r.title)}</span><span class="m"><span>${esc(r.channel)} · ${fmt(r.subs)} subs</span><span>${fmt(r.views)} views</span><span>${fmt(r.vph)}/hr</span><span>${ago(r)}</span></span></span></a>`).join("")||`<p class="mute">Nothing matches. Try turning off "small channels only".</p>`;
 }
+
+// ---------- long-form
+const len=s=>s>=3600?Math.floor(s/3600)+":"+String(Math.floor(s%3600/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0"):Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+const ago=v=>{const h=(Date.now()-new Date(v.published))/36e5;return h<48?Math.max(1,Math.round(h))+"h ago":Math.round(h/24)+"d ago"};
+const xf=x=>x>=1000?"1000+":x>=10?Math.round(x):x;
+const vcard=(r,sh)=>`<a class="vc" href="${sh===true?yt(r.id):"https://www.youtube.com/watch?v="+encodeURIComponent(r.id)}" target="_blank" rel="noopener"><span class="th"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${encodeURIComponent(r.id)}/mqdefault.jpg"><span>${len(r.secs)}</span></span><span class="in"><span class="x ${r.outlier>=10?"":r.outlier>=3?"mid":"low"}">${r.outlier==null?"New channel":xf(r.outlier)+"x normal"}</span><span class="t">${esc(r.title)}</span><span class="m"><span>${esc(r.channel)} · ${fmt(r.subs)} subs</span><span>${fmt(r.views)} views${r.normal==null?"":", usually "+fmt(r.normal)}</span><span>${fmt(r.vph)}/hr</span>${r.cat?`<span>${esc(r.cat)}</span>`:""}<span>${ago(r)}</span></span></span></a>`;
+function goV(){
+  const L=D.longform;
+  if(!L){$("vheadline").textContent="Long-form data arrives with the next morning update";$("v-videos").querySelectorAll("section").forEach(s=>s.hidden=true);return}
+  const N=L.niches,names=Object.keys(N),B=L.blown;
+  const all=[...new Map([...names.flatMap(n=>N[n].videos),...B].map(v=>[v.id,v])).values()].filter(v=>(v.outlier||0)>=3);
+  const hot=[...names].sort((a,b)=>N[b].medianVph-N[a].medianVph)[0];
+  $("vheadline").textContent=B.length?`${B.length>=120?"120+":B.length} videos blew up in the last 3 days, on any topic.`:"Nothing big has blown up in the last 3 days";
+  $("vkpis").innerHTML=[[B.filter(v=>v.outlier>=10).length,"of them at 10x+ their channel's normal"],[B.filter(v=>v.subs<100000).length,"came from channels under 100K subs"],[esc(hot),"fastest-moving niche this week"],[Math.round(median(all.map(v=>v.secs))/60)+" min","typical breakout length"]].map(([b,s])=>`<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join("");
+  const cats=[...new Set(B.map(v=>v.cat))].sort();
+  $("bcat").innerHTML='<option value="">All topics</option>'+cats.map(c=>`<option>${esc(c)}</option>`).join("");
+  $("win").querySelectorAll("button").forEach(b=>b.onclick=()=>{win=+b.dataset.h;shown=12;blownR()});
+  for(const i of ["bsort","bcat","bsmall","bnews"])$(i).onchange=()=>{shown=12;blownR()};
+  $("bmore").onclick=()=>{shown+=12;blownR()};blownR();
+
+  mk("vNiche",{data:{labels:names,datasets:[{type:"bar",label:"Views per hour",data:names.map(n=>N[n].medianVph),backgroundColor:"#d9b036",borderRadius:8,yAxisID:"y",order:2},{type:"line",label:"3x breakouts",data:names.map(n=>N[n].count3x),showLine:false,pointRadius:8,pointBackgroundColor:"#fff",backgroundColor:"#fff",yAxisID:"y2",order:1}]},options:{plugins:{legend:{display:true,position:"bottom"}},scales:{y:{ticks:{callback:v=>fmt(v)},title:{display:true,text:"views / hour"}},y2:{position:"right",beginAtZero:true,grid:{display:false},ticks:{precision:0},title:{display:true,text:"3x breakouts"}}}}});
+  const H=L.history;$("vtime").textContent="Median views per hour per niche, one point per day."+(H.length<3?" Tracking has just started, so this fills in each morning.":"");
+  mk("vTime",{type:"line",data:{labels:H.map(h=>h.date.slice(5)),datasets:names.map((n,i)=>({label:n,data:H.map(h=>h.niches[n]?.medianVph??null),borderColor:PAL[i%6],backgroundColor:PAL[i%6],borderDash:DASH[i%6],pointStyle:PTS[i%6],pointRadius:H.length<3?7:4,tension:.3}))},options:{plugins:{legend:{display:true,position:"bottom",labels:{usePointStyle:true}}},scales:{y:{ticks:{callback:v=>fmt(v)}}}}});
+
+  vcur=hot;
+  $("vtabs").innerHTML=names.map(n=>`<button data-n="${esc(n)}">${esc(n)}</button>`).join("");
+  $("vtabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{vcur=b.dataset.n;vcardsR()});
+  $("vsort").onchange=$("vsmall").onchange=vcardsR;vcardsR();
+
+  const bk=[[180,480,"3–8 min"],[480,900,"8–15 min"],[900,1500,"15–25 min"],[1500,2700,"25–45 min"],[2700,1e9,"45+ min"]];
+  const lc=bk.map(([a,b])=>all.filter(v=>v.secs>=a&&v.secs<b).length),mx=Math.max(...lc);
+  const hrs=Array(24).fill(0);all.forEach(v=>hrs[calH(v.published)]++);const bh=hrs.indexOf(Math.max(...hrs));
+  const share=n=>{const v=N[n].videos.filter(r=>r.subs<100000&&r.outlier!=null);return v.length<5?0:v.filter(r=>r.outlier>=3).length/v.length};
+  const easy=[...names].sort((a,b)=>share(b)-share(a))[0],w=N[easy].words.slice(0,3).map(x=>x[0]);
+  $("vrecs").innerHTML=[["Best odds for a small channel",esc(easy),`${Math.round(share(easy)*100)}% of the small-channel videos (under 100K subs) found here are at 3x+ normal.`],["Length to aim for",bk[lc.indexOf(mx)][2],`${mx} of ${all.length} breakouts are this long.`],["Post around",h12(bh)+" Calgary",`${hrs[bh]} breakouts went up in that hour. Treat it as a lean, not a rule.`],["Common title words",w.length?w.map(esc).join(", "):"None yet",`The words that repeat most in ${esc(easy)} titles this week.`]].map(([s,b,p])=>`<div class="rec"><span>${s}</span><b>${b}</b><p>${p}</p></div>`).join("");
+  mk("vLen",{type:"bar",data:{labels:bk.map(b=>b[2]),datasets:[{data:lc,backgroundColor:lc.map(c=>c===mx?"#d9b036":"#8f6d22"),borderRadius:8}]},options:{scales:{y:{ticks:{precision:0}}},plugins:{tooltip:{callbacks:{label:i=>i.raw+" breakouts"}}}}});
+  mk("vHour",{type:"bar",data:{labels:hrs.map((_,h)=>h%3?"":h12(h)),datasets:[{data:hrs,backgroundColor:hrs.map((c,h)=>h===bh?"#d9b036":"#8f6d22"),borderRadius:4}]},options:{scales:{y:{ticks:{precision:0}},x:{ticks:{autoSkip:false}}},plugins:{tooltip:{callbacks:{title:i=>h12(i[0].dataIndex),label:i=>i.raw+" breakouts"}}}}});
+}
+function blownR(){
+  $("win").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.h===win));
+  const k=$("bsort").value,c=$("bcat").value,sm=$("bsmall").checked;
+  // measured from the morning's update, so "last 24 hours" stays filled all day
+  const v=D.longform.blown.filter(r=>r.ageH<=win&&(!c||r.cat===c)&&(!sm||r.subs<100000)&&(c||!$("bnews").checked||!/^(News|Sports)$/.test(r.cat))).sort((a,b)=>b[k]-a[k]);
+  $("bcards").innerHTML=v.slice(0,shown).map(r=>vcard(r)).join("")||'<p class="mute">Nothing matches. Try a longer window or another topic.</p>';
+  $("bmore").hidden=v.length<=shown;
+}
+function vcardsR(){
+  $("vtabs").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.n===vcur));
+  const k=$("vsort").value,sm=$("vsmall").checked;
+  $("vcards").innerHTML=D.longform.niches[vcur].videos.filter(r=>r.outlier!=null&&(!sm||r.subs<100000)).sort((a,b)=>b[k]-a[k]).slice(0,24).map(r=>vcard(r)).join("")||'<p class="mute">Nothing matches in this niche right now.</p>';
+}
+// ---------- menu, clock
+const groups=()=>[...new Set(NAMES.map(n=>G[n][0]))];
+$("drop").innerHTML='<a class="all" href="#niches">Compare all niches</a><div class="cols">'+groups().map(g=>`<div><b>${g}</b>${NAMES.filter(n=>G[n][0]===g).map(n=>`<a href="#niche-${slug(n)}">${n}</a>`).join("")}</div>`).join("")+"</div>";
+function menu(o){$("drop").hidden=!o;$("m-niches").setAttribute("aria-expanded",o)}
+$("m-niches").onclick=()=>menu($("drop").hidden);
+$("drop").onclick=e=>{if(e.target.closest("a"))menu(false)};
+addEventListener("click",e=>{if(!e.target.closest(".pill"))menu(false)});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("drop").hidden){menu(false);$("m-niches").focus()}});
+const tick=()=>{const t=new Date(Date.now()-216e5).toISOString().slice(11,16).split(":");document.querySelectorAll(".clock").forEach(e=>e.textContent=`Calgary, ${(+t[0]+11)%12+1}:${t[1]} ${+t[0]<12?"AM":"PM"}`)};tick();setInterval(tick,15000);
+const rd=(k,d)=>{try{return JSON.parse(localStorage.getItem("radar-"+k))??d}catch(e){return d}},wr=(k,v)=>{try{localStorage.setItem("radar-"+k,JSON.stringify(v))}catch(e){}};
+
+// ---------- niches
+let ND,sortC="wins",nk="long",nn;
+function loadN(){return ND?Promise.resolve():fetch("niches.json",{cache:"no-store"}).then(r=>r.ok?r.json():{niches:{}}).catch(()=>({niches:{}})).then(d=>{ND=d.niches})}
+function compareR(){
+  const cols=[["name","Niche"],["wins","Small wins"],["open","Top results from small channels"],["vl","Video views/hr"],["vs","Shorts views/hr"],["risk","Monetizing"]];
+  const rows=NAMES.filter(n=>ND[n]).map(n=>{const a=ND[n].long,b=ND[n].short,f=a.found+b.found;return{name:n,wins:a.smallWins+b.smallWins,open:Math.round((a.smallShare*a.found+b.smallShare*b.found)/Math.max(1,f)),vl:a.medianVph,vs:b.medianVph,risk:G[n][2]}});
+  rows.sort((a,b)=>sortC==="name"?a.name.localeCompare(b.name):sortC==="risk"?a.risk-b.risk||b.wins-a.wins:b[sortC]-a[sortC]);
+  $("chead").innerHTML="<tr>"+cols.map(([k,l])=>`<th${k===sortC?' aria-sort="descending"':""}><button data-c="${k}">${l}</button></th>`).join("")+"</tr>";
+  $("chead").querySelectorAll("button").forEach(b=>b.onclick=()=>{sortC=b.dataset.c;compareR()});
+  $("cbody").innerHTML=rows.map(r=>`<tr><td><a href="#niche-${slug(r.name)}">${r.name}</a></td><td>${r.wins}</td><td>${r.open}%</td><td>${fmt(r.vl)}</td><td>${fmt(r.vs)}</td><td>${RISK[r.risk]}</td></tr>`).join("");
+  const top=[...rows].filter(r=>r.risk<2).sort((a,b)=>b.wins-a.wins)[0],miss=NAMES.length-rows.length;
+  $("nfind").textContent=top?`${NAMES.length} niches side by side. Small channels are breaking out most in ${top.name} right now, out of the niches that can get monetized.`:"The niche data fills in with the next morning update.";
+  $("cnote").textContent=(miss?`${miss} more niches are still filling in. `:"")+"Niches refresh in turn, oldest first, to stay inside YouTube's free daily limit.";
+}
+function nicheR(n){
+  nn=n;const g=G[n],p=PAY[g[1]],d=ND[n];
+  $("nname").textContent=n;$("nrisk").textContent=RISK[g[2]];$("nrisk").className="tag r"+g[2];$("ntake").textContent=g[3];$("nidea").textContent=g[4];
+  $("nupd").textContent=d?"Updated "+new Date(d.updated).toLocaleDateString([],{dateStyle:"medium"}):"";
+  const pay=[money(p[1]),`per 1,000 video views for the middle ${p[0].toLowerCase()} channel (range ${money(p[2])} to ${money(p[3])}). ${p[4]||""}`];
+  if(!d){$("nline").textContent="This niche's live numbers arrive with an upcoming morning update.";$("nkpis").innerHTML=`<div class="kpi"><b>${pay[0]}</b><span>${pay[1]}</span></div>`;$("nwords").textContent="Not in yet";$("ncards").innerHTML='<p class="mute">No videos collected yet.</p>';return}
+  const a=d.long,b=d.short;
+  $("nline").textContent=`${a.smallWins+b.smallWins} breakouts from channels under 100K subs this week.`;
+  $("nkpis").innerHTML=[pay,[a.found?a.smallShare+"%":"–","of the top videos came from channels under 100K subs"],[a.found?Math.round(a.medianSecs/60)+" min":"–","typical length of a breakout video"],[b.found?b.medianSecs+"s":"–","typical length of a breakout Short"]].map(([x,y])=>`<div class="kpi"><b>${x}</b><span>${esc(y)}</span></div>`).join("");
+  if(!d[nk].found)nk=nk==="long"?"short":"long";
+  $("nkind").querySelectorAll("button").forEach(x=>x.onclick=()=>{nk=x.dataset.k;ncardsR()});
+  $("nsort").onchange=$("nsmall").onchange=ncardsR;ncardsR();
+}
+function ncardsR(){
+  const d=ND[nn][nk],k=$("nsort").value,sm=$("nsmall").checked;
+  $("nkind").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.k===nk));
+  $("nwords").innerHTML=d.words.map(w=>`<span>${esc(w[0])}</span>`).join("")||"No repeats this week";
+  $("ncards").innerHTML=d.videos.filter(r=>!sm||r.subs<100000).sort((a,b)=>(b[k]||0)-(a[k]||0)).map(r=>vcard(r,nk==="short")).join("")||'<p class="mute">Nothing matches right now.</p>';
+}
+
+// ---------- get paid
+const QS=[["Mostly clips other people filmed","Reposted clips and compilations are refused, even with the owner's permission. Crediting them doesn't change that.",3],["There's no commentary, voiceover or story from me","YouTube wants to see what you added. A caption or zoom usually isn't enough.",2],["Reads out posts, articles or books I didn't write","Reading other people's text is on the refused list.",3],["Every video looks nearly the same with one thing swapped","Template-style channels are refused as inauthentic content.",3],["AI makes the clips and there's no real storyline","AI is allowed. AI clips without a narrative are not.",3],["Uses songs from other artists","Song collections are refused even with permission, and claims can take the revenue.",2],["Buys views or subscribers, or does sub-for-sub","Fake engagement breaks YouTube's rules and can end the channel.",4]];
+const TK=["The first frame makes sense with the sound off","The first 3 seconds show or promise the payoff","The title says one clear thing","The thumbnail reads at phone size (videos)","I added something that wasn't in the source","I own or have the rights to the clips and music","It's the length that's working on Radar this week","I can say in one sentence why this beats my last one"];
+const ST=[["1. Pick one lane",["Choose one niche from the comparison page and stay in it for at least 10 uploads.","Favour niches where small channels are winning and monetizing isn't marked \"Often refused\".","Find 5 breakouts from channels under 100K subs and write down what they share."]],["2. Win the click",["Write 10 titles before you make the video, and drop the idea if none is good.","Give the thumbnail one subject and no more than 4 words.","Borrow a proven idea or format, never the footage or script."]],["3. Keep them watching",["Open on the strongest moment, with no intro.","Cut anything that doesn't move the story on.","Check the retention graph in Studio and fix the first big drop in your next video."]],["4. Use Shorts and videos together",["Shorts are good for getting discovered, but Shorts feed views don't add watch hours.","Link each Short to a full video on the same topic.","At 4 minutes watched per view, 8,000 hours is 120,000 video views. The Shorts route is 20 million."]],["5. Learn from each upload",["Compare each video with your own last 10, not with big channels.","When something does 3x your normal, make the next two on the same idea.","If 10 uploads in a row stay flat, change the topic or format, not only the title."]],["6. Get ready to apply",["Turn on 2-step verification and clear any strikes.","Review usually takes about a month. If refused, you can appeal within 21 days or re-apply after 30.","From Feb 1, 2027, earning from Shorts ads also takes 10M Shorts views every 90 days."]]];
+let gd=0;
+function grow(){
+  if(gd)return;gd=1;
+  const cut=Date.UTC(2027,1,1,6),left=Math.ceil((cut-Date.now())/864e5);
+  $("gfind").textContent=left>0?`The bar for new channels doubles in ${left} day${left===1?"":"s"}, on February 1, 2027. Plan for the higher numbers unless you're already close.`:"The higher entry bar for new channels is now in force.";
+  $("g-topic").innerHTML=Object.entries(PAY).map(([k,p])=>`<option value="${k}">${esc(p[0])}</option>`).join("");
+  const F=["g-subs","g-hours","g-shorts","g-min","g-views","g-topic"],s=rd("me",{});F.forEach(i=>{if(s[i]!=null)$(i).value=s[i]});
+  const num=i=>Math.max(0,parseFloat($(i).value)||0);
+  const calc=()=>{
+    const H=left>0?[4000,8000]:[8000],S=left>0?[1e7,2e7]:[2e7],L=left>0?["today","from Feb 1"]:[""];
+    const bar=(t,v,m)=>`<div class="prog"><div><span>${t}</span><span>${Math.min(100,Math.floor(v/m*100))}%</span></div><p><i style="width:${Math.min(100,v/m*100)}%"></i></p></div>`;
+    $("g-prog").innerHTML=bar("1,000 subscribers",num("g-subs"),1000)+H.map((m,i)=>bar(`${m.toLocaleString()} watch hours ${L[i]}`,num("g-hours"),m)).join("")+S.map((m,i)=>bar(`or ${m/1e6}M Shorts views ${L[i]}`,num("g-shorts"),m)).join("");
+    const mn=Math.max(.5,num("g-min")),r=Math.max(0,8000-num("g-hours"));
+    $("g-need").textContent=r?`To reach 8,000 hours you need about ${Math.ceil(r*60/mn).toLocaleString()} more video views at ${mn} minutes each.`:"You have the watch hours for the new bar.";
+    const p=PAY[$("g-topic").value],v=num("g-views")/1000;
+    $("g-earn").textContent=`About ${money(v*p[1])} a month from ads on long videos, for a middle-of-the-pack channel.`;
+    $("g-earn2").textContent=`Most fall between ${money(v*p[2])} and ${money(v*p[3])}. ${p[4]||""} The same views on Shorts usually pay 3 to 14% of that; music can do better.`;
+    wr("me",Object.fromEntries(F.map(i=>[i,$(i).value])));
+  };
+  F.forEach(i=>$(i).oninput=calc);calc();
+  $("qs").innerHTML="<h3>Tick what's true for your channel</h3>"+QS.map((q,i)=>`<label class="tick"><input type="checkbox" id="q-${i}"><span>${q[0]}</span></label>`).join("");
+  const judge=()=>{const on=QS.filter((q,i)=>$("q-"+i).checked),m=Math.max(0,...on.map(q=>q[2]));
+    $("qtag").className="tag r"+(m>=3?2:m?1:0);$("qtag").textContent=m>=3?"Likely refused":m?"Risky":"Looks fine";
+    $("qout").textContent=m===4?"Don't do this. It puts the whole channel at risk.":m===3?"It might still get views, but don't expect ad money until this changes.":m?"Fix this before you apply.":"Nothing here is on YouTube's refused list. Original work is the safest route.";
+    $("qwhy").innerHTML=on.map(q=>`<p>${q[1]}</p>`).join("")};
+  $("qs").onchange=judge;judge();
+  $("steps").innerHTML=ST.map(([h,l])=>`<div class="panel"><h3>${h}</h3><ul>${l.map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("");
+  let t=rd("ticks",[]);const draw=()=>{$("ticks").innerHTML=TK.map((x,i)=>`<label class="tick"><input type="checkbox" id="t-${i}"${t.includes(i)?" checked":""}><span>${x}</span></label>`).join("")};draw();
+  $("ticks").onchange=()=>{t=TK.map((_,i)=>i).filter(i=>$("t-"+i).checked);wr("ticks",t)};$("tclear").onclick=()=>{t=[];wr("ticks",t);draw()};
+}
+
+route();
 }
 </script>
 </body></html>
