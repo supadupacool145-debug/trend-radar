@@ -2,8 +2,8 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Radar: what's blowing up on YouTube</title>
 <meta name="description" content="Daily tracker of YouTube Shorts and long-form videos that are blowing up, by niche, with charts and recommendations for what to post next.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:Geist;src:url(lib/geist.woff2);font-weight:100 900;font-display:swap}@font-face{font-family:'Instrument Serif';src:url(lib/instrument.woff2);font-style:italic;font-display:swap}
 :root{--bg:#0a0907;--panel:#15130e;--line:#332c1b;--gold:#d9b036;--pale:#f3dc8c;--bronze:#8f6d22;--ink:#f7f1e1;--mute:#b3a88c}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;color-scheme:dark;background:var(--bg);color:var(--ink);font:16px/1.6 Geist,system-ui,sans-serif;overflow-x:clip}
@@ -83,7 +83,7 @@ footer{background:#000;border-top:1px solid var(--line);padding:26px 0;font-size
   <div class="panel"><h3>Over time</h3><p class="mute">Median views per hour per niche, one point per day.</p><div class="cv"><canvas id="cTime"></canvas></div></div></div></div></section>
 <section id="breakouts"><div class="wrap"><div class="head"><h2>Breakouts this week</h2><p class="mute">Shorts from the last 7 days beating their own channel's usual views. The badge is how many times above normal.</p></div>
   <div class="tabs" id="tabs" aria-label="Niche"></div>
-  <div class="ctl"><select id="sort" aria-label="Sort Shorts"><option value="outlier">Times above normal</option><option value="vph">Views per hour</option><option value="views">Total views</option></select><select id="age" aria-label="Posted within"><option value="168">Last 7 days</option><option value="72">Last 3 days</option><option value="24">Last 24 hours</option></select><label class="chk"><input type="checkbox" id="small" checked> Small channels only (under 50K)</label><label class="chk"><input type="checkbox" id="eng" checked> Hide other languages and kids' cartoons</label></div>
+  <div class="ctl"><select id="sort" aria-label="Sort Shorts"><option value="outlier">Times above normal</option><option value="vph">Views per hour</option><option value="views">Total views</option></select><select id="age" aria-label="Posted within"><option value="168">Last 7 days</option><option value="72">Last 3 days</option><option value="24">Last 24 hours</option></select><label class="chk"><input type="checkbox" id="small" checked> Small channels only (under 50K)</label><label class="chk"><input type="checkbox" id="eng" checked> Hide other languages and kids' videos</label></div>
   <div class="cards" id="cards"></div></div></section>
 <section id="recommended"><div class="wrap"><div class="head"><h2>What to post next</h2><p class="mute">Worked out from this week's breakouts. It updates every morning with the data.</p></div>
   <div class="recs" id="recs"></div>
@@ -139,7 +139,7 @@ footer{background:#000;border-top:1px solid var(--line);padding:26px 0;font-size
 
 <footer><div class="wrap"><p id="upd">Loading…</p><p>Data from the YouTube Data API, US English searches. Shorts are up to 3 minutes; a Short's normal is the median of its channel's last 15 uploads. Videos are over 3 minutes with at least 10K views, music left out; a video's normal is the median of the long-form uploads among its channel's last 25. Pay figures: AIR Media-Tech's 2026 study of 300 channels, plus vidIQ's published range for finance. Entry rules: YouTube Help and YouTube's August 2026 announcement.</p></div></footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="lib/chart.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -183,7 +183,7 @@ const G={
 "DIY & crafts":["Lifestyle","diy",0,"Safe with your own builds. Reposted build clips are refused.","One build from start to finish, with the result shown first."]};
 const NAMES=Object.keys(G),slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,"-"),RISK=["Good for monetizing","Needs your own input","Often refused"];
 const money=n=>"$"+(n>=100?Math.round(n).toLocaleString():n.toFixed(2));
-const clean=t=>{const l=[...t].filter(c=>/\p{L}/u.test(c));return(!l.length||l.filter(c=>c.codePointAt(0)<592).length/l.length>.7)&&!/roblox|for kids|rhymes|cartoon|animal sounds?/i.test(t)};
+const clean=t=>{const l=[...t].filter(c=>/\p{L}/u.test(c));return(!l.length||l.filter(c=>c.codePointAt(0)<592).length/l.length>.7)&&!/roblox|for kids|kids songs?|nursery|toddlers?|rhymes|cartoon|animal sounds?/i.test(t)};
 
 let D,cur,vcur,win=72,shown=12,charts={},done={};
 
@@ -314,14 +314,14 @@ function blownR(){
   $("win").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.h===win));
   const k=$("bsort").value,c=$("bcat").value,sm=$("bsmall").checked;
   // measured from the morning's update, so "last 24 hours" stays filled all day
-  const v=D.longform.blown.filter(r=>r.ageH<=win&&(!c||r.cat===c)&&(!sm||r.subs<100000)&&(c||!$("bnews").checked||!/^(News|Sports)$/.test(r.cat))).sort((a,b)=>b[k]-a[k]);
+  const v=D.longform.blown.filter(r=>clean(r.title)&&r.ageH<=win&&(!c||r.cat===c)&&(!sm||r.subs<100000)&&(c||!$("bnews").checked||!/^(News|Sports)$/.test(r.cat))).sort((a,b)=>b[k]-a[k]);
   $("bcards").innerHTML=v.slice(0,shown).map(r=>vcard(r)).join("")||'<p class="mute">Nothing matches. Try a longer window or another topic.</p>';
   $("bmore").hidden=v.length<=shown;
 }
 function vcardsR(){
   $("vtabs").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.n===vcur));
   const k=$("vsort").value,sm=$("vsmall").checked;
-  $("vcards").innerHTML=D.longform.niches[vcur].videos.filter(r=>r.outlier!=null&&(!sm||r.subs<100000)).sort((a,b)=>b[k]-a[k]).slice(0,24).map(r=>vcard(r)).join("")||'<p class="mute">Nothing matches in this niche right now.</p>';
+  $("vcards").innerHTML=D.longform.niches[vcur].videos.filter(r=>r.outlier!=null&&clean(r.title)&&(!sm||r.subs<100000)).sort((a,b)=>b[k]-a[k]).slice(0,24).map(r=>vcard(r)).join("")||'<p class="mute">Nothing matches in this niche right now.</p>';
 }
 // ---------- menu, clock
 const groups=()=>[...new Set(NAMES.map(n=>G[n][0]))];
@@ -352,7 +352,7 @@ function nicheR(n){
   nn=n;const g=G[n],p=PAY[g[1]],d=ND[n];
   $("nname").textContent=n;$("nrisk").textContent=RISK[g[2]];$("nrisk").className="tag r"+g[2];$("ntake").textContent=g[3];$("nidea").textContent=g[4];
   $("nupd").textContent=d?"Updated "+new Date(d.updated).toLocaleDateString([],{dateStyle:"medium"}):"";
-  const pay=[money(p[1]),`per 1,000 video views for the middle ${p[0].toLowerCase()} channel (range ${money(p[2])} to ${money(p[3])}). ${p[4]||""}`];
+  const pay=g[1]==="fin"?["$2 to $12","per 1,000 video views. Sources disagree: vidIQ says $4 to $12, while AIR's study found $2.01, from only 3 finance channels."]:[money(p[1]),`per 1,000 video views for the middle ${p[0].toLowerCase()} channel (range ${money(p[2])} to ${money(p[3])}). ${p[4]||""}`];
   if(!d){$("nline").textContent="This niche's live numbers arrive with an upcoming morning update.";$("nkpis").innerHTML=`<div class="kpi"><b>${pay[0]}</b><span>${pay[1]}</span></div>`;$("nwords").textContent="Not in yet";$("ncards").innerHTML='<p class="mute">No videos collected yet.</p>';return}
   const a=d.long,b=d.short;
   $("nline").textContent=`${a.smallWins+b.smallWins} breakouts from channels under 100K subs this week.`;
