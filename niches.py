@@ -44,13 +44,16 @@ def views(v): return int(v.get("statistics", {}).get("viewCount", 0) or 0)
 COPIED = re.compile(r"slowed|reverb|sped up|8d audio|lyric|mashup|\bcover\b|full song|jukebox", re.I)
 HINGLISH = re.compile(r"\b(ka|ki|ke|kya|hai|hain|kaise|kyun|kyu|nahi|mein|aur|asli|sach|kahani|paisa|paise|apna|tera|meri|mera|wala|wali|bhai|karo|ho)\b", re.I)
 
+KIDS = re.compile(r"for kids|kids.? (songs?|video|toy|car)|nursery|rhymes|toddler|year.olds|wheels on the|toy (car|truck)|mini(ature)? (truck|tractor|doll|cooking)|tiny cooking|jcb|roblox", re.I)
+
 def usable(v, long):
     if COPIED.search(v["snippet"]["title"]) or len(HINGLISH.findall(v["snippet"]["title"])) >= 2: return False
+    if v.get("status", {}).get("madeForKids") or KIDS.search(v["snippet"]["title"]): return False
     s, n = v["snippet"], secs(v.get("contentDetails", {}).get("duration"))
     if n == 0 or (n > 180) != long or s.get("liveBroadcastContent", "none") != "none" or views(v) < 3000: return False
     if not (s.get("defaultAudioLanguage") or "en").lower().startswith(("en", "zxx")): return False
     letters = [c for c in s["title"] if c.isalpha()]
-    return not letters or sum(ord(c) < 0x250 for c in letters) / len(letters) > .7
+    return sum(ord(c) >= 0x250 for c in letters) < 4
 
 STOP = set("his her she him they them their who official new now day get got one out up the a an and of to in on for is it this that with my your me i you so we be at by from or are was what when how not no all just shorts short video videos 2026 2027 viral trending fyp youtube".split())
 
@@ -61,7 +64,7 @@ def collect(q):
                 relevanceLanguage="en", regionCode="US", publishedAfter=(now - dt.timedelta(days=7)).strftime("%Y-%m-%dT%H:%M:%SZ"))
         ids = [i["id"]["videoId"] for i in r.get("items", [])]
         if ids:
-            for v in get("videos", part="snippet,statistics,contentDetails", id=",".join(ids))["items"]:
+            for v in get("videos", part="snippet,statistics,contentDetails,status", id=",".join(ids))["items"]:
                 if usable(v, long): vids[v["id"]] = (v, long)
     subs, recent = {}, {}
     for c in chunks(sorted({v["snippet"]["channelId"] for v, _ in vids.values()})):
@@ -105,7 +108,7 @@ def six_months(q, length):
         ids = [i["id"]["videoId"] for i in get("search", part="id", type="video", videoDuration=length, order="viewCount", q=q, maxResults=50,
                relevanceLanguage="en", regionCode="US", publishedAfter=iso(a), publishedBefore=iso(b)).get("items", [])]
         if ids:
-            for v in get("videos", part="snippet,statistics,contentDetails", id=",".join(ids))["items"]:
+            for v in get("videos", part="snippet,statistics,contentDetails,status", id=",".join(ids))["items"]:
                 if usable(v, True): vids[v["id"]] = v
     for c in chunks(sorted({v["snippet"]["channelId"] for v in vids.values()})):
         for ch in get("channels", part="snippet,statistics", id=",".join(c)).get("items", []):
@@ -127,8 +130,9 @@ def six_months(q, length):
 data = json.load(open(FILE)) if os.path.exists(FILE) else {"niches": {}}
 old, six = data["niches"], data.setdefault("six", {})
 week = (now - dt.timedelta(days=6.5)).isoformat(timespec="minutes")
-RULES = 2   # raise this when the rules change, so older results are redone first
-done_at = lambda n: six[n]["updated"] if six.get(n, {}).get("rules") == RULES else ("0" if n in six else "")
+RULES = 3   # raise this when the rules change, so older results are redone first
+FIRST = {"Cars", "Gaming", "Fitness", "DIY & crafts"}   # kids' videos skewed these most
+done_at = lambda n: six[n]["updated"] if six.get(n, {}).get("rules") == RULES else ("0" if n in six and n not in FIRST else "")
 for name in sorted(NICHES, key=done_at):
     if used + 210 > six_budget or done_at(name) > week: break
     try:

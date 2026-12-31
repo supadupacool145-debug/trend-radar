@@ -378,11 +378,12 @@ function ncardsR(){
 }
 
 // ---------- best niche, last 180 days
+const REDO=n=>["Cars","Gaming","Fitness","DIY & crafts"].includes(n)&&(SIX[n].rules||0)<3; // skewed by kids' videos until rescanned
 const rough=n=>"$"+(+n.toPrecision(2)).toLocaleString();
 const W={mix:[.3,.2,.3,.2],grow:[.35,.3,.35,0],pay:[.2,.1,.25,.45]};
 function bestR(){
   const cl=x=>Math.max(0,Math.min(1,x));
-  const rows=NAMES.filter(n=>SIX[n]&&SIX[n].channels>=10).map(n=>{
+  const rows=NAMES.filter(n=>SIX[n]&&SIX[n].channels>=10&&!REDO(n)).map(n=>{
     const d=SIX[n],g=G[n],p=PAY[g[1]],fin=g[1]==="fin",rpm=fin?5:p[1],sm=d.small/d.channels,nw=d.new/d.channels,w=W[goal];
     const parts=[sm,cl(nw/.5),d.small>4?cl(Math.log10(d.smallViews/1e4)/Math.log10(300)):0,cl(rpm/10)];
     return{name:n,d,rpm,fin,risk:g[2],small:Math.round(sm*100),nw:Math.round(nw*100),views:d.small>4?d.smallViews:0,earn:d.small>4?d.smallViews/1000*rpm:0,len:d.medianSecs,score:Math.round(100*parts.reduce((a,x,i)=>a+x*w[i],0)*[1,.85,.5][g[2]])}});
@@ -399,7 +400,7 @@ function bestR(){
   $("bhead").querySelectorAll("button").forEach(b=>b.onclick=()=>{bs=b.dataset.c;bestR()});
   $("bbody").innerHTML=[...rank].sort((a,b)=>bs==="name"?a.name.localeCompare(b.name):bs==="risk"?a.risk-b.risk:b[bs]-a[bs]).map(r=>"<tr>"+C.map(c=>`<td>${c[2](r)}</td>`).join("")+"</tr>").join("");
   const w=W[goal].map(x=>Math.round(x*100)),miss=NAMES.length-rows.length;
-  $("bnote").textContent=`${miss?`Ranking ${rows.length} of ${NAMES.length} niches so far; the rest join over the next few mornings, so the order can change. `:""}Score: ${w[0]}% small channels, ${w[1]}% new channels, ${w[2]}% size of hits${w[3]?`, ${w[3]}% pay`:""}, then cut 15% if the niche needs your own input to monetize and 50% if it's often refused. These are the winners in each niche, so a normal video gets far fewer views. Ad money is a rough estimate for a monetized channel; finance uses $5 because sources disagree. Each niche is rescanned weekly.`;
+  $("bnote").textContent=`${miss?`Ranking ${rows.length} of ${NAMES.length} niches so far; the rest are being rescanned or have too little data, and join over the next few mornings, so the order can change. `:""}Score: ${w[0]}% small channels, ${w[1]}% new channels, ${w[2]}% size of hits${w[3]?`, ${w[3]}% pay`:""}, then cut 15% if the niche needs your own input to monetize and 50% if it's often refused. These are the winners in each niche, so a normal video gets far fewer views. Ad money is a rough estimate for a monetized channel; finance uses $5 because sources disagree. Each niche is rescanned weekly.`;
 }
 
 // ---------- get paid
