@@ -40,7 +40,12 @@ def secs(iso):
     return sum(int(x or 0) * k for x, k in zip(m.groups(), (86400, 3600, 60, 1))) if m else 0
 def views(v): return int(v.get("statistics", {}).get("viewCount", 0) or 0)
 
+# other people's songs re-uploaded, and Hindi written in English letters (YouTube often doesn't label it)
+COPIED = re.compile(r"slowed|reverb|sped up|8d audio|lyric|mashup|\bcover\b|full song|jukebox", re.I)
+HINGLISH = re.compile(r"\b(ka|ki|ke|kya|hai|hain|kaise|kyun|kyu|nahi|mein|aur|asli|sach|kahani|paisa|paise|apna|tera|meri|mera|wala|wali|bhai|karo|ho)\b", re.I)
+
 def usable(v, long):
+    if COPIED.search(v["snippet"]["title"]) or len(HINGLISH.findall(v["snippet"]["title"])) >= 2: return False
     s, n = v["snippet"], secs(v.get("contentDetails", {}).get("duration"))
     if n == 0 or (n > 180) != long or s.get("liveBroadcastContent", "none") != "none" or views(v) < 3000: return False
     if not (s.get("defaultAudioLanguage") or "en").lower().startswith(("en", "zxx")): return False
@@ -92,12 +97,12 @@ def collect(q):
                      "words": [w for w in words.most_common(10) if w[1] > 1]}
     return res
 
-def six_months(q):
+def six_months(q, length):
     """Biggest videos of the last 180 days (two 90-day halves) and what kind of channels made them."""
     vids, chans = {}, {}
     for a, b in ((180, 90), (90, 0)):
         iso = lambda d: (now - dt.timedelta(days=d)).strftime("%Y-%m-%dT%H:%M:%SZ")
-        ids = [i["id"]["videoId"] for i in get("search", part="id", type="video", videoDuration="medium", order="viewCount", q=q, maxResults=50,
+        ids = [i["id"]["videoId"] for i in get("search", part="id", type="video", videoDuration=length, order="viewCount", q=q, maxResults=50,
                relevanceLanguage="en", regionCode="US", publishedAfter=iso(a), publishedBefore=iso(b)).get("items", [])]
         if ids:
             for v in get("videos", part="snippet,statistics,contentDetails", id=",".join(ids))["items"]:
@@ -122,15 +127,17 @@ def six_months(q):
 data = json.load(open(FILE)) if os.path.exists(FILE) else {"niches": {}}
 old, six = data["niches"], data.setdefault("six", {})
 week = (now - dt.timedelta(days=6.5)).isoformat(timespec="minutes")
-for name in sorted(NICHES, key=lambda n: six.get(n, {}).get("updated", "")):
-    if used + 210 > six_budget or six.get(name, {}).get("updated", "") > week: break
+RULES = 2   # raise this when the rules change, so older results are redone first
+done_at = lambda n: six[n]["updated"] if six.get(n, {}).get("rules") == RULES else ("0" if n in six else "")
+for name in sorted(NICHES, key=done_at):
+    if used + 210 > six_budget or done_at(name) > week: break
     try:
-        res = six_months(NICHES[name][1])
+        res = six_months(NICHES[name][1], "long" if NICHES[name][0] == "Music & sound" else "medium")   # music: full mixes, not single songs
     except urllib.error.HTTPError as e:
         print("6-month scan stopped at", name, e.code); break
     except Exception as e:
         print("6-month skipped", name, type(e).__name__); continue
-    if res["found"]: six[name] = {"updated": now.isoformat(timespec="minutes"), **res}
+    if res["found"]: six[name] = {"rules": RULES, "updated": now.isoformat(timespec="minutes"), **res}
     print("6 months:", name, {k: res[k] for k in ("found", "channels", "small", "new", "smallViews")})
 for name in sorted(NICHES, key=lambda n: old.get(n, {}).get("updated", "")):
     if used + PER_NICHE > budget: break

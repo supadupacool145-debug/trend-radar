@@ -67,6 +67,8 @@ label.chk{display:flex;gap:8px;align-items:center;min-height:44px;font-weight:60
 .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}.fields label{font-size:14px;color:var(--mute)}.fields input,.fields select{display:block;width:100%;margin-top:5px;font:16px Geist,system-ui;min-height:46px;border-radius:12px;border:1px solid #4a3f22;background:#0a0907;color:var(--ink);padding:8px 12px}
 .prog{margin:14px 0}.prog div{display:flex;justify-content:space-between;gap:12px;font-size:15px}.prog p{height:10px;border-radius:9px;background:#2a2415;margin:6px 0 0;overflow:hidden}.prog i{display:block;height:100%;background:var(--gold);border-radius:9px}
 .tick{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}.tick input{flex:none;margin-top:2px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:16px;margin-top:16px}.pick{display:flex;flex-direction:column}.pick h3{font-size:28px}.pick .sc{font-size:56px;line-height:1;letter-spacing:-.05em;color:var(--gold);margin:10px 0 4px}.pick .sc small{font-size:16px;letter-spacing:0;color:var(--mute)}
+.pick dl{margin:12px 0}.pick dl div{display:flex;justify-content:space-between;gap:14px;border-top:1px solid var(--line);padding:9px 0;font-size:15px}.pick dt{color:var(--mute)}.pick dd{margin:0;font-weight:600;text-align:right}.pick .ex{margin-top:auto;border-top:1px solid var(--line);padding-top:12px;font-size:15px;text-decoration:none;color:var(--ink)}.pick .ex:hover{color:var(--pale)}.pick .ex span{display:block;color:var(--mute);font-size:14px}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}.steps h3{color:var(--gold);margin-bottom:10px}.steps ul{margin:0;padding-left:18px}.steps li{margin:7px 0}
 footer{background:#000;border-top:1px solid var(--line);padding:26px 0;font-size:14px;color:var(--mute)}footer p{margin:4px 0;max-width:100ch}
 </style></head><body>
@@ -92,11 +94,17 @@ footer{background:#000;border-top:1px solid var(--line);padding:26px 0;font-size
 </main>
 
 <main id="v-videos" hidden>
-<header class="hero"><div class="wrap"><p class="live"><i></i><span class="clock"></span><span class="upd"></span></p><h1>Video radar</h1><p class="find" id="vheadline">Loading long-form videos…</p><div class="go"><a href="#blown-up">Just blew up ↗</a><a href="#video-breakouts">Breakouts by niche</a><a href="#video-niches">Niche heat</a><a href="#video-ideas">What to make</a></div><div class="kpis" id="vkpis"></div></div></header>
+<header class="hero"><div class="wrap"><p class="live"><i></i><span class="clock"></span><span class="upd"></span></p><h1>Video radar</h1><p class="find" id="vheadline">Loading long-form videos…</p><div class="go"><a href="#best-niche">Best niche to start ↗</a><a href="#blown-up">Just blew up</a><a href="#video-breakouts">Breakouts by niche</a><a href="#video-niches">Niche heat</a><a href="#video-ideas">What to make</a></div><div class="kpis" id="vkpis"></div></div></header>
 <section id="blown-up"><div class="wrap"><div class="head"><h2>Just blew up</h2><p class="mute">Posted in the last few days, on any topic, and already at 3x or more of what the channel usually gets.</p></div>
   <div class="tabs" id="win" aria-label="Posted within"><button data-h="24">Last 24 hours</button><button data-h="48">Last 2 days</button><button data-h="72">Last 3 days</button></div>
   <div class="ctl"><select id="bsort" aria-label="Sort recent videos"><option value="vph">Views per hour</option><option value="outlier">Times above normal</option><option value="views">Total views</option></select><select id="bcat" aria-label="Topic"></select><label class="chk"><input type="checkbox" id="bnews" checked> Hide news and sports</label><label class="chk"><input type="checkbox" id="bsmall"> Small channels only (under 100K)</label></div>
   <div class="cards" id="bcards"></div><button class="more" id="bmore">Show more</button></div></section>
+<section id="best-niche"><div class="wrap"><div class="head"><h2>Best niche to get into</h2><p class="mute">Based on the biggest 4 to 20 minute videos of the last 180 days in each niche (full mixes for music), and how many came from small or brand-new channels.</p></div>
+  <div class="tabs" id="bgoal" aria-label="What matters most"><button data-g="mix">Balanced</button><button data-g="grow">Grow fastest</button><button data-g="pay">Earn the most</button></div>
+  <div class="grid3" id="btop"></div>
+  <div class="grid2" style="margin-top:20px"><div class="panel"><h3>Who made the hits</h3><p class="mute">Share of channels behind each niche's biggest videos</p><div class="cv" id="bcv1"><canvas id="cWho"></canvas></div></div><div class="panel"><h3>How big the hits get</h3><p class="mute">Typical views on a big video from a channel under 100K subs</p><div class="cv" id="bcv2"><canvas id="cBig"></canvas></div></div></div>
+  <div class="panel" style="margin-top:20px"><h3>All the metrics</h3><p class="mute">Tap a column to sort.</p><div class="scroll"><table><thead id="bhead"></thead><tbody id="bbody"></tbody></table></div></div>
+  <p class="mute" id="bnote"></p></div></section>
 <section id="video-niches"><div class="wrap"><div class="head"><h2>Niche heat</h2><p class="mute">Which long-form niches are moving fastest this week.</p></div>
   <div class="grid2"><div class="panel"><h3>This week</h3><p class="mute">Bars: median views per hour of the top videos. Dots: how many are doing 3x their channel's normal.</p><div class="cv"><canvas id="vNiche"></canvas></div></div>
   <div class="panel"><h3>Over time</h3><p class="mute" id="vtime"></p><div class="cv"><canvas id="vTime"></canvas></div></div></div></div></section>
@@ -197,6 +205,7 @@ function route(){
   for(const k of ["shorts","videos","niches","grow"])k===v||(k==="niches"&&v==="niche")?$("m-"+k).setAttribute("aria-current","page"):$("m-"+k).removeAttribute("aria-current");
   menu(false);
   if(v==="grow")grow();
+  if(v==="videos")loadN().then(bestR);
   if(v==="niches"||v==="niche")loadN().then(()=>v==="niche"?nicheR(n):compareR());
   if(D&&!done[v]){if(v==="shorts"){done[v]=1;go()}if(v==="videos"){done[v]=1;goV()}}
   if(el&&el.tagName==="SECTION")el.scrollIntoView();else scrollTo(0,0);
@@ -335,8 +344,8 @@ const tick=()=>{const t=new Date(Date.now()-216e5).toISOString().slice(11,16).sp
 const rd=(k,d)=>{try{return JSON.parse(localStorage.getItem("radar-"+k))??d}catch(e){return d}},wr=(k,v)=>{try{localStorage.setItem("radar-"+k,JSON.stringify(v))}catch(e){}};
 
 // ---------- niches
-let ND,sortC="wins",nk="long",nn;
-function loadN(){return ND?Promise.resolve():fetch("niches.json",{cache:"no-store"}).then(r=>r.ok?r.json():{niches:{}}).catch(()=>({niches:{}})).then(d=>{ND=d.niches})}
+let ND,SIX={},goal="mix",bs="score",sortC="wins",nk="long",nn;
+function loadN(){return ND?Promise.resolve():fetch("niches.json",{cache:"no-store"}).then(r=>r.ok?r.json():{niches:{}}).catch(()=>({niches:{}})).then(d=>{ND=d.niches;SIX=d.six||{}})}
 function compareR(){
   const cols=[["name","Niche"],["wins","Small wins"],["open","Top results from small channels"],["vl","Video views/hr"],["vs","Shorts views/hr"],["risk","Monetizing"]];
   const rows=NAMES.filter(n=>ND[n]).map(n=>{const a=ND[n].long,b=ND[n].short,f=a.found+b.found;return{name:n,wins:a.smallWins+b.smallWins,open:Math.round((a.smallShare*a.found+b.smallShare*b.found)/Math.max(1,f)),vl:a.medianVph,vs:b.medianVph,risk:G[n][2]}});
@@ -366,6 +375,31 @@ function ncardsR(){
   $("nkind").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.k===nk));
   $("nwords").innerHTML=d.words.map(w=>`<span>${esc(w[0])}</span>`).join("")||"No repeats this week";
   $("ncards").innerHTML=d.videos.filter(r=>!sm||r.subs<100000).sort((a,b)=>(b[k]||0)-(a[k]||0)).map(r=>vcard(r,nk==="short")).join("")||'<p class="mute">Nothing matches right now.</p>';
+}
+
+// ---------- best niche, last 180 days
+const rough=n=>"$"+(+n.toPrecision(2)).toLocaleString();
+const W={mix:[.3,.2,.3,.2],grow:[.35,.3,.35,0],pay:[.2,.1,.25,.45]};
+function bestR(){
+  const cl=x=>Math.max(0,Math.min(1,x));
+  const rows=NAMES.filter(n=>SIX[n]&&SIX[n].channels>=10).map(n=>{
+    const d=SIX[n],g=G[n],p=PAY[g[1]],fin=g[1]==="fin",rpm=fin?5:p[1],sm=d.small/d.channels,nw=d.new/d.channels,w=W[goal];
+    const parts=[sm,cl(nw/.5),d.small>4?cl(Math.log10(d.smallViews/1e4)/Math.log10(300)):0,cl(rpm/10)];
+    return{name:n,d,rpm,fin,risk:g[2],small:Math.round(sm*100),nw:Math.round(nw*100),views:d.small>4?d.smallViews:0,earn:d.small>4?d.smallViews/1000*rpm:0,len:d.medianSecs,score:Math.round(100*parts.reduce((a,x,i)=>a+x*w[i],0)*[1,.85,.5][g[2]])}});
+  $("bgoal").querySelectorAll("button").forEach(b=>{b.setAttribute("aria-pressed",b.dataset.g===goal);b.onclick=()=>{goal=b.dataset.g;bs="score";bestR()}});
+  if(!rows.length){$("btop").innerHTML='<p class="mute">The 6-month data arrives with an upcoming morning update.</p>';return}
+  const rank=[...rows].sort((a,b)=>b.score-a.score);
+  $("btop").innerHTML=rank.slice(0,3).map((r,i)=>{const e=r.d.top.find(t=>(t.title.match(/\b(ka|ki|ke|kya|hai|kaise|kyun|asli|sach|nahi|aur)\b/gi)||[]).length<2&&!/slowed|reverb|lyric/i.test(t.title));return `<div class="panel pick"><h3>${i+1}. <a href="#niche-${slug(r.name)}">${r.name}</a></h3><div class="sc">${r.score}<small> out of 100</small></div><dl>${[["Channels under 100K subs",`${r.d.small} of ${r.d.channels}`],["Channels under a year old",`${r.d.new} of ${r.d.channels}`],["Typical small-channel hit",r.views?fmt(r.views)+" views":"too few hits"],["Ad money from one hit",r.earn?"about "+rough(r.earn):"too few hits"],["Typical length",Math.round(r.len/60)+" min"],["Monetizing",RISK[r.risk]]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl>${e?`<a class="ex" href="https://www.youtube.com/watch?v=${encodeURIComponent(e.id)}" target="_blank" rel="noopener">${esc(e.title)} ↗<span>${esc(e.channel)}, ${fmt(e.subs)} subs, ${e.days<365?(m=>m+(m===1?" month old":" months old"))(Math.max(1,Math.round(e.days/30))):(y=>y+(y===1?" year old":" years old"))(Math.round(e.days/365))}, ${fmt(e.views)} views</span></a>`:""}</div>`}).join("");
+  const h=Math.max(300,rank.length*30+70)+"px";$("bcv1").style.height=$("bcv2").style.height=h;
+  const lab=rank.map(r=>r.name),y={ticks:{autoSkip:false}};
+  mk("cWho",{type:"bar",data:{labels:lab,datasets:[{label:"Under 100K subs",data:rank.map(r=>r.small),backgroundColor:"#d9b036",borderRadius:5},{label:"Under a year old",data:rank.map(r=>r.nw),backgroundColor:"#ffffff",borderRadius:5}]},options:{indexAxis:"y",plugins:{legend:{display:true,position:"bottom"},tooltip:{callbacks:{label:i=>i.dataset.label+": "+i.raw+"%"}}},scales:{x:{max:100,ticks:{callback:v=>v+"%"}},y}}});
+  mk("cBig",{type:"bar",data:{labels:lab,datasets:[{data:rank.map(r=>r.views),backgroundColor:"#d9b036",borderRadius:5}]},options:{indexAxis:"y",plugins:{tooltip:{callbacks:{label:i=>fmt(i.raw)+" views"}}},scales:{x:{ticks:{callback:v=>fmt(v)}},y}}});
+  const C=[["name","Niche",r=>`<a href="#niche-${slug(r.name)}">${r.name}</a>`],["score","Score",r=>r.score],["small","Small channels",r=>r.small+"%"],["nw","Under a year old",r=>r.nw+"%"],["views","Typical small hit",r=>r.views?fmt(r.views):"too few"],["rpm","Pay per 1K views",r=>r.fin?"$2 to $12":money(r.rpm)],["earn","Ad money per hit",r=>r.earn?rough(r.earn):"too few"],["len","Length",r=>Math.round(r.len/60)+" min"],["risk","Monetizing",r=>RISK[r.risk]]];
+  $("bhead").innerHTML="<tr>"+C.map(([k,l])=>`<th${k===bs?` aria-sort="${k==="name"||k==="risk"?"ascending":"descending"}"`:""}><button data-c="${k}">${l}</button></th>`).join("")+"</tr>";
+  $("bhead").querySelectorAll("button").forEach(b=>b.onclick=()=>{bs=b.dataset.c;bestR()});
+  $("bbody").innerHTML=[...rank].sort((a,b)=>bs==="name"?a.name.localeCompare(b.name):bs==="risk"?a.risk-b.risk:b[bs]-a[bs]).map(r=>"<tr>"+C.map(c=>`<td>${c[2](r)}</td>`).join("")+"</tr>").join("");
+  const w=W[goal].map(x=>Math.round(x*100)),miss=NAMES.length-rows.length;
+  $("bnote").textContent=`${miss?`Ranking ${rows.length} of ${NAMES.length} niches so far; the rest join over the next few mornings, so the order can change. `:""}Score: ${w[0]}% small channels, ${w[1]}% new channels, ${w[2]}% size of hits${w[3]?`, ${w[3]}% pay`:""}, then cut 15% if the niche needs your own input to monetize and 50% if it's often refused. These are the winners in each niche, so a normal video gets far fewer views. Ad money is a rough estimate for a monetized channel; finance uses $5 because sources disagree. Each niche is rescanned weekly.`;
 }
 
 // ---------- get paid
