@@ -2,9 +2,14 @@ name: Daily data refresh
 on:
   schedule:
     - cron: "40 11 * * *"   # 5:40 AM Calgary
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      niches_only:
+        description: "Units to spend on the niche pages only (0 = full refresh)"
+        default: "0"
 permissions:
   contents: write
+concurrency: refresh-${{ github.ref }}
 jobs:
   refresh:
     runs-on: ubuntu-latest
@@ -16,16 +21,24 @@ jobs:
       - name: Pull YouTube data
         env:
           YT_KEY: ${{ secrets.YT_API_KEY }}
+          ONLY: ${{ inputs.niches_only || '0' }}
         run: |
           if [ -z "$YT_KEY" ]; then echo "No YT_API_KEY secret yet, skipping"; exit 0; fi
+          trap 'rm -f .ytkey .units' EXIT
           printf '%s' "$YT_KEY" > .ytkey
-          python3 fetch.py .ytkey data.json new.json
-          rm .ytkey
-          mv new.json data.json
+          if [ "$ONLY" = "0" ]; then
+            python3 fetch.py .ytkey data.json new.json
+            mv new.json data.json
+            BUDGET=$((8500 - $(cat .units)))   # free limit is 10,000 a day
+          else
+            BUDGET=$ONLY
+          fi
+          python3 niches.py .ytkey "$BUDGET" || echo "niche pages kept as they were"
       - name: Commit if changed
         run: |
           git config user.name "radar-bot"
           git config user.email "radar-bot@users.noreply.github.com"
           git add data.json
+          if [ -f niches.json ]; then git add niches.json; fi
           git diff --cached --quiet || git commit -m "Daily data $(date -u +%F)"
           git push

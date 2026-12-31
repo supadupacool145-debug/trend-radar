@@ -15,7 +15,10 @@ key = open(sys.argv[1]).read().strip()
 old = {} if sys.argv[2] == "-" else json.load(open(sys.argv[2]))
 API = "https://www.googleapis.com/youtube/v3/"
 
+used = 0
 def get(ep, **p):
+    global used
+    used += 100 if ep == "search" else 1
     p["key"] = key
     with urllib.request.urlopen(API + ep + "?" + urllib.parse.urlencode(p), timeout=30) as r:
         return json.load(r)
@@ -230,3 +233,5 @@ hist.append({"date": now.strftime("%Y-%m-%d"),
 out["history"] = hist[-120:]
 json.dump(out, open(sys.argv[3], "w"), separators=(",", ":"))
 print({n: (len(d["videos"]), d["medianOutlier"], d["count10x"]) for n, d in out["niches"].items()})
+open(".units", "w").write(str(used))
+print("quota units used:", used)
