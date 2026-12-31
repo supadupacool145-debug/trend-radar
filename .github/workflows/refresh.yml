@@ -7,6 +7,9 @@ on:
       niches_only:
         description: "Units to spend on the niche pages only (0 = full refresh)"
         default: "0"
+      six:
+        description: "Most units to spend on the 6-month comparison"
+        default: "2400"
 permissions:
   contents: write
 concurrency: refresh-${{ github.ref }}
@@ -22,6 +25,7 @@ jobs:
         env:
           YT_KEY: ${{ secrets.YT_API_KEY }}
           ONLY: ${{ inputs.niches_only || '0' }}
+          SIX: ${{ inputs.six || '2400' }}
         run: |
           if [ -z "$YT_KEY" ]; then echo "No YT_API_KEY secret yet, skipping"; exit 0; fi
           trap 'rm -f .ytkey .units' EXIT
@@ -29,11 +33,11 @@ jobs:
           if [ "$ONLY" = "0" ]; then
             python3 fetch.py .ytkey data.json new.json
             mv new.json data.json
-            BUDGET=$((8500 - $(cat .units)))   # free limit is 10,000 a day
+            BUDGET=$((9300 - $(cat .units)))   # free limit is 10,000 a day
           else
             BUDGET=$ONLY
           fi
-          python3 niches.py .ytkey "$BUDGET" || echo "niche pages kept as they were"
+          python3 niches.py .ytkey "$BUDGET" "$SIX" || echo "niche pages kept as they were"
       - name: Commit if changed
         run: |
           git config user.name "radar-bot"

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Fills niches.json: this week's top long-form videos and Shorts in many niches.
-Usage: python3 niches.py KEYFILE BUDGET
+Usage: python3 niches.py KEYFILE BUDGET SIX_BUDGET
+SIX_BUDGET is the part of BUDGET's day spent on the slower 6-month comparison, redone weekly per niche.
 Works through the niches oldest first and stops before spending more than BUDGET quota units,
 so every niche gets refreshed every couple of days within YouTube's free daily limit."""
 import json, sys, re, os, statistics, collections, urllib.request, urllib.parse, urllib.error, datetime as dt
@@ -22,7 +23,7 @@ NICHES = {   # name: (group, search words)
     "Cooking": ("Lifestyle", "cooking recipe"), "Cars": ("Lifestyle", "cars"), "DIY & crafts": ("Lifestyle", "diy build"),
 }
 FILE, SMALL, PER_NICHE = "niches.json", 100000, 420
-key, budget = open(sys.argv[1]).read().strip(), int(sys.argv[2])
+key, budget, six_budget = open(sys.argv[1]).read().strip(), int(sys.argv[2]), int(sys.argv[3])
 now = dt.datetime.now(dt.timezone.utc)
 used = 0
 
@@ -91,8 +92,46 @@ def collect(q):
                      "words": [w for w in words.most_common(10) if w[1] > 1]}
     return res
 
+def six_months(q):
+    """Biggest videos of the last 180 days (two 90-day halves) and what kind of channels made them."""
+    vids, chans = {}, {}
+    for a, b in ((180, 90), (90, 0)):
+        iso = lambda d: (now - dt.timedelta(days=d)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        ids = [i["id"]["videoId"] for i in get("search", part="id", type="video", videoDuration="medium", order="viewCount", q=q, maxResults=50,
+               relevanceLanguage="en", regionCode="US", publishedAfter=iso(a), publishedBefore=iso(b)).get("items", [])]
+        if ids:
+            for v in get("videos", part="snippet,statistics,contentDetails", id=",".join(ids))["items"]:
+                if usable(v, True): vids[v["id"]] = v
+    for c in chunks(sorted({v["snippet"]["channelId"] for v in vids.values()})):
+        for ch in get("channels", part="snippet,statistics", id=",".join(c)).get("items", []):
+            made = dt.datetime.fromisoformat(ch["snippet"]["publishedAt"].replace("Z", "+00:00"))
+            chans[ch["id"]] = (int(ch["statistics"].get("subscriberCount", 0) or 0), (now - made).days)
+    small = [v for v in vids.values() if chans.get(v["snippet"]["channelId"], (SMALL,))[0] < SMALL]
+    small.sort(key=views, reverse=True)
+    top, seen = [], set()
+    for v in small:      # one example per channel
+        cid = v["snippet"]["channelId"]
+        if cid in seen or len(top) == 4: continue
+        seen.add(cid)
+        top.append({"id": v["id"], "title": v["snippet"]["title"], "channel": v["snippet"]["channelTitle"], "subs": chans[cid][0], "days": chans[cid][1],
+                    "views": views(v), "secs": secs(v["contentDetails"]["duration"]), "published": v["snippet"]["publishedAt"]})
+    return {"found": len(vids), "channels": len(chans), "small": sum(s < SMALL for s, _ in chans.values()), "new": sum(d < 365 for _, d in chans.values()),
+            "smallViews": round(statistics.median([views(v) for v in small])) if small else 0,
+            "medianSecs": round(statistics.median([secs(v["contentDetails"]["duration"]) for v in small])) if small else 0, "top": top}
+
 data = json.load(open(FILE)) if os.path.exists(FILE) else {"niches": {}}
-old = data["niches"]
+old, six = data["niches"], data.setdefault("six", {})
+week = (now - dt.timedelta(days=6.5)).isoformat(timespec="minutes")
+for name in sorted(NICHES, key=lambda n: six.get(n, {}).get("updated", "")):
+    if used + 210 > six_budget or six.get(name, {}).get("updated", "") > week: break
+    try:
+        res = six_months(NICHES[name][1])
+    except urllib.error.HTTPError as e:
+        print("6-month scan stopped at", name, e.code); break
+    except Exception as e:
+        print("6-month skipped", name, type(e).__name__); continue
+    if res["found"]: six[name] = {"updated": now.isoformat(timespec="minutes"), **res}
+    print("6 months:", name, {k: res[k] for k in ("found", "channels", "small", "new", "smallViews")})
 for name in sorted(NICHES, key=lambda n: old.get(n, {}).get("updated", "")):
     if used + PER_NICHE > budget: break
     group, q = NICHES[name]
